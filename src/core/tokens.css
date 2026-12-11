@@ -29,6 +29,14 @@ html[data-bado] {
   --bado-wit-bug: #b01e2f;
   --bado-wit-task: #725a00;
 
+  /* Pipeline status, readable as an icon on its own tint, and the wash behind a row. */
+  --bado-status-success: #2b7a3f;
+  --bado-status-failed: #c4372f;
+  --bado-status-warning: #a85b0a;
+  --bado-status-running: #1a6fc4;
+  --bado-status-waiting: #6d47c9;
+  --bado-status-wash: 7%;
+
   /* Code: GitHub's syntax and diff colours, on our own background. */
   --bado-code-text: #1f2328;
   --bado-code-gutter: #6e7781;
@@ -105,6 +113,13 @@ html[data-bado][data-bado-theme="dark"] {
   --bado-wit-story: #45bde8;
   --bado-wit-bug: #ff7f8d;
   --bado-wit-task: #f2cb1d;
+
+  --bado-status-success: #6cc07e;
+  --bado-status-failed: #ff7369;
+  --bado-status-warning: #f0a24a;
+  --bado-status-running: #5aa9e0;
+  --bado-status-waiting: #a78bfa;
+  --bado-status-wash: 10%;
 
   --bado-code-text: #e6edf3;
   --bado-code-gutter: #7d8590;

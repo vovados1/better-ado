@@ -3,7 +3,8 @@
 A Chrome extension (Manifest V3) that restyles Azure DevOps to look clean and calm, in the
 spirit of Notion. Visual layer only: it never changes what Azure DevOps does.
 
-Current scope: **Repos** and **Boards**, including their subpages. The task split is in
+Current scope: **Repos**, **Boards** and **Pipelines**, including their subpages (not Releases,
+Environments or Library). The task split is in
 `tasks/plan.md`.
 
 ## Skills
