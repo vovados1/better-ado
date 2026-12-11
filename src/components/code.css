@@ -1,0 +1,152 @@
+/*
+ * Code, in diffs and the file view: GitHub's diff and syntax colours on our neutral surfaces.
+ * code.ts finds the tokens.
+ */
+html[data-bado] {
+  .repos-diff-contents-row {
+    font-family: var(--bado-font-code);
+    font-size: 12px;
+    line-height: 20px;
+    font-variant-ligatures: none;
+  }
+
+  .repos-line-content {
+    color: var(--bado-code-text);
+  }
+
+  /* Line numbers: quiet, even-width digits. */
+  .repos-diff-contents-row > .secondary-text {
+    color: var(--bado-code-gutter);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .repos-diff-contents-row .added {
+    background-color: var(--bado-code-add);
+  }
+
+  .repos-diff-contents-row .removed {
+    background-color: var(--bado-code-del);
+  }
+
+  .repos-diff-contents-row:has(> .repos-line-content.added) > .secondary-text {
+    background-color: var(--bado-code-add-gutter);
+    color: var(--bado-code-text);
+  }
+
+  .repos-diff-contents-row:has(> .repos-line-content.removed) > .secondary-text {
+    background-color: var(--bado-code-del-gutter);
+    color: var(--bado-code-text);
+  }
+
+  /* The changed words inside a changed line. */
+  .repos-summary-diff-container .added-content {
+    border-radius: 2px;
+    background-color: var(--bado-code-add-word);
+  }
+
+  .repos-summary-diff-container .removed-content {
+    border-radius: 2px;
+    background-color: var(--bado-code-del-word);
+  }
+
+  .repos-summary-diff-container [data-bado-whole] {
+    background-color: transparent;
+  }
+
+  .line-icon::before {
+    color: var(--bado-code-gutter);
+  }
+
+  /* The lines a comment is attached to. */
+  .repos-summary-diff-container .diff-comment {
+    border-bottom-color: var(--bado-accent);
+    background-color: var(--bado-code-mark);
+  }
+
+  .repos-elliplis-row {
+    height: 32px;
+    background-color: var(--bado-code-hunk);
+
+    div {
+      border-top: 0;
+    }
+  }
+
+  /* One bordered box per file, with a quiet header that stays put. */
+  .repos-summary-header.bolt-card {
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-card);
+  }
+
+  .repos-summary-header > div:first-child {
+    border-bottom-color: var(--bado-line);
+    border-radius: var(--bado-radius-card) var(--bado-radius-card) 0 0;
+    background-color: var(--bado-bg-subtle);
+  }
+
+  .repos-summary-header .bolt-card-header {
+    background-color: transparent;
+  }
+
+  .repos-change-summary-file-icon {
+    background-color: transparent;
+  }
+
+  /* The editor's colours come from its own theme, so only restyle it when that theme matches
+     ours. Its font and line height are measured by script and must stay. */
+  &[data-bado-theme="dark"] .monaco-editor.vs-dark,
+  &[data-bado-theme="light"] .monaco-editor.vs {
+    &,
+    .monaco-editor-background,
+    .margin {
+      background-color: var(--bado-bg);
+    }
+
+    .line-numbers {
+      color: var(--bado-code-gutter);
+    }
+
+    .line-numbers.active-line-number {
+      color: var(--bado-code-text);
+    }
+
+    .margin-view-overlays .current-line-margin,
+    .view-overlays .current-line {
+      border-color: transparent;
+      background-color: var(--bado-hover);
+    }
+  }
+
+  /* Painted by code.ts over the diff's own text. */
+  ::highlight(bado-comment) {
+    color: var(--bado-code-comment);
+  }
+
+  ::highlight(bado-string) {
+    color: var(--bado-code-string);
+  }
+
+  ::highlight(bado-keyword) {
+    color: var(--bado-code-keyword);
+  }
+
+  ::highlight(bado-number) {
+    color: var(--bado-code-number);
+  }
+
+  ::highlight(bado-type) {
+    color: var(--bado-code-type);
+  }
+
+  ::highlight(bado-function) {
+    color: var(--bado-code-function);
+  }
+
+  ::highlight(bado-tag) {
+    color: var(--bado-code-tag);
+  }
+
+  ::highlight(bado-property) {
+    color: var(--bado-code-property);
+  }
+}
