@@ -1,0 +1,173 @@
+/*
+ * Boards > Boards: quiet rounded columns on the page background, with flat bordered cards.
+ * Teams colour cards, swimlanes and tags with inline styles. Those colours carry meaning, so
+ * the rules that set colours skip anything that has one.
+ */
+html[data-bado-page="boards-board"] {
+  .bolt-page.bolt-page-grey,
+  .bolt-tabbar.bolt-tabbar-grey {
+    background-color: var(--bado-bg);
+  }
+
+  .board-wrapper .kanban-board {
+    .kanban-board-column-header {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* The "2/5" work-in-progress count. Its colour says whether the limit is exceeded. */
+    .kanban-board-column-header span:has(> .board-column-item-count) {
+      align-self: center;
+      padding: 0 8px;
+      border-radius: var(--bado-radius-dialog);
+      background-color: var(--bado-hover);
+      font-weight: 500;
+      line-height: 20px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+
+      span {
+        font-size: 12px;
+      }
+
+      span:not(.board-column-item-count) {
+        color: var(--bado-text-muted);
+      }
+    }
+
+    .kanban-board-column {
+      border-top: 0;
+      border-radius: var(--bado-radius-card);
+      background-color: var(--bado-bg-subtle);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-color 120ms;
+      }
+    }
+
+    /* The drop target while a card is dragged. */
+    .kanban-board-column.highlighted {
+      background-color: var(--bado-selected);
+    }
+
+    /* The "Doing" and "Done" labels of a split column. */
+    .kanban-board-column > span.padding-8 {
+      color: var(--bado-text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .kanban-board-column.split-left {
+      border-right: 1px solid var(--bado-line);
+      border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+    }
+
+    .kanban-board-column.split-right {
+      border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+    }
+
+    .kanban-board-row-container .kanban-board-row .kanban-board-row-header {
+      border-radius: var(--bado-radius-card);
+      font-weight: 600;
+    }
+
+    .kanban-board-row-container
+      .kanban-board-row
+      .kanban-board-row-header:not([style*="background"]) {
+      background-color: var(--bado-hover);
+      color: var(--bado-text);
+    }
+
+    .add-new-item-button:not(:hover),
+    .board-column-button.icon-only:not(:hover, .active, .expanded) {
+      background-color: transparent;
+      color: var(--bado-text-muted);
+    }
+  }
+
+  .wit-card {
+    border-radius: var(--bado-radius-card);
+    box-shadow: none;
+
+    .card-flag {
+      width: 3px;
+      border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+    }
+
+    .card-content {
+      border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+    }
+
+    .title-text {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* The work item number. */
+    .font-weight-semibold.selectable-text {
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fields a.bolt-link {
+      text-decoration: none;
+    }
+
+    .fields a.bolt-link:hover {
+      text-decoration: underline;
+    }
+
+    /* The tab at the bottom that shows more fields. */
+    .card-expand-button-container {
+      border-color: var(--bado-line);
+      border-radius: var(--bado-radius-control) var(--bado-radius-control) 0 0;
+    }
+
+    .tags-list .bolt-pill {
+      margin-bottom: 4px;
+      border-radius: var(--bado-radius-control);
+    }
+  }
+
+  /* Not while focused: Azure DevOps marks the focused card with its border colour. */
+  .wit-card:not(:focus) .card-content {
+    border-color: var(--bado-line);
+  }
+
+  .wit-card:not(:focus):hover .card-content {
+    border-color: color-mix(in srgb, var(--bado-text) 25%, transparent);
+  }
+
+  .wit-card.dragging,
+  .wit-card.raised {
+    box-shadow: var(--bado-shadow);
+  }
+
+  /* Cards without a fill colour of their own. */
+  .wit-card:not([style*="background"]) {
+    background-color: var(--bado-bg-raised);
+
+    .font-weight-semibold.selectable-text,
+    .annotation {
+      color: var(--bado-text-muted);
+    }
+
+    .card-context-menu {
+      background-color: var(--bado-bg-raised);
+    }
+
+    .card-expand-button-container {
+      color: var(--bado-text-muted);
+    }
+
+    .editable-field.not-editing:hover:not(:focus-visible) {
+      border-color: var(--bado-selected);
+    }
+
+    .tags-list .bolt-pill:not([style]) {
+      background-color: var(--bado-selected);
+      color: var(--bado-text);
+    }
+  }
+}
