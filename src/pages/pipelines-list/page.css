@@ -87,316 +87,320 @@ html[data-bado-page="pipelines-list"] {
     }
   }
 
-  /* No box around the table: the rows are the content. */
-  .bolt-table-card.bolt-card {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
+  /* Only inside the page: panels and dialogs render outside it. */
+  .pipelines-page {
+    /* No box around the table: the rows are the content. */
+    .bolt-table-card.bolt-card {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
 
-    > .bolt-card-header {
-      padding-inline: 12px;
+      > .bolt-card-header {
+        padding-inline: 12px;
 
-      .bolt-header-title {
-        font-size: 16px;
-        font-weight: 600;
-      }
-    }
-  }
-
-  table.bolt-table {
-    border-collapse: separate;
-    border-spacing: 0 4px;
-
-    thead th {
-      border-bottom-color: transparent;
-    }
-
-    .bolt-table-row .bolt-table-cell {
-      border-top: 0;
-      background-color: var(--bado-row, transparent);
-
-      @media (prefers-reduced-motion: no-preference) {
-        transition: background-color 120ms;
-      }
-
-      &:first-child {
-        border-radius: var(--bado-radius-dialog) 0 0 var(--bado-radius-dialog);
-      }
-
-      &:last-child {
-        border-radius: 0 var(--bado-radius-dialog) var(--bado-radius-dialog) 0;
-      }
-    }
-
-    /* Azure DevOps marks the focused row on its cell borders, which are gone here. */
-    .bolt-table-row:focus-visible {
-      border-radius: var(--bado-radius-dialog);
-      outline: 2px solid var(--bado-accent);
-      outline-offset: -2px;
-    }
-
-    .bolt-table-row:hover {
-      background-color: transparent;
-
-      .bolt-table-cell {
-        background-image: linear-gradient(var(--bado-hover), var(--bado-hover));
-      }
-    }
-
-    .pipelines-cell {
-      height: 76px;
-    }
-  }
-
-  /* Two lines per cell, with air between them. */
-  .bolt-table-two-line-cell-item + .bolt-table-two-line-cell-item {
-    margin-top: 6px;
-  }
-
-  /* The pipeline name, or on Runs the commit message. */
-  .bolt-table-two-line-cell .font-weight-semibold,
-  .bolt-table-two-line-cell .fontWeightSemiBold {
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  /* The name's link has side padding, which would indent it from the line below. */
-  .bolt-table-two-line-cell .font-weight-semibold > .bolt-table-link {
-    margin-inline: -4px 0;
-    padding-inline: 4px;
-  }
-
-  /* Recent: the last run's title, quieter than the pipeline name beside it. */
-  .bolt-table-two-line-cell .bolt-table-inline-link {
-    font-size: 14px;
-  }
-
-  .bolt-table-two-line-cell .secondary-text,
-  .bolt-table-two-line-cell time,
-  .bolt-table-two-line-cell .bolt-time-item {
-    color: var(--bado-text-muted);
-    font-size: 13px;
-  }
-
-  .bolt-table-two-line-cell .secondary-text > .fluent-icons-enabled:first-child,
-  .bolt-table-two-line-cell .fontSize > .fluent-icons-enabled {
-    color: var(--bado-text-muted);
-    opacity: 0.8;
-  }
-
-  /* Branch and commit as chips, which keep their text when the line is crowded. */
-  .secondary-text > .monospaced-text {
-    flex-shrink: 0;
-    max-width: 45%;
-    margin-left: 8px;
-    padding: 1px 8px;
-    border-radius: var(--bado-radius-control);
-    background-color: var(--bado-hover);
-    font-size: 12px;
-  }
-
-  .secondary-text > .monospaced-text:hover {
-    background-color: var(--bado-selected);
-  }
-
-  /*
-   * Runs: the description is bare text that cannot be cut short, so it pushed everything after it
-   * out of the cell. Who ran it, the branch and the commit get a line of their own.
-   */
-  .runs-table .secondary-text:has(> .monospaced-text) {
-    position: relative;
-    flex-wrap: wrap;
-    padding-left: 19px;
-    row-gap: 6px;
-
-    &::after {
-      content: "";
-      order: 1;
-      flex-basis: 100%;
-      height: 0;
-      margin-top: -6px;
-    }
-
-    /* Out of the flow, so a long description does not drop below it. */
-    > .fluent-icons-enabled:first-child {
-      position: absolute;
-      left: 0;
-    }
-
-    > .text-ellipsis,
-    > .monospaced-text,
-    > .monospaced-text ~ * {
-      order: 2;
-    }
-
-    > .text-ellipsis {
-      flex: none;
-      margin-right: 8px;
-    }
-
-    > .text-ellipsis + .monospaced-text {
-      margin-left: 0;
-    }
-
-    > .fluent-icons-enabled:last-child {
-      margin-left: 8px;
-    }
-  }
-
-  /* Runs rows carry a third line. */
-  table.bolt-table.runs-table .pipelines-cell {
-    height: 96px;
-  }
-
-  /* Status: the glyph alone in a tile of its own colour. */
-  svg.bolt-status {
-    box-sizing: border-box;
-    border-radius: var(--bado-radius-card);
-    background-color: color-mix(in srgb, currentcolor 15%, transparent);
-
-    circle {
-      fill: transparent;
-    }
-
-    path {
-      fill: currentcolor;
-    }
-
-    &.success {
-      color: var(--bado-status-success);
-    }
-
-    &.failed {
-      color: var(--bado-status-failed);
-    }
-
-    &.warning {
-      color: var(--bado-status-warning);
-    }
-
-    &.active {
-      color: var(--bado-status-waiting);
-    }
-
-    /* Running spins, waiting for approval does not: both are "active" to Azure DevOps. */
-    &.active.animate,
-    &.active.small-animate {
-      color: var(--bado-status-running);
-      /* Only the arcs turn, not the tile. */
-      animation: none;
-
-      .bolt-status-running-arcs {
-        transform-box: view-box;
-        transform-origin: 50% 50%;
-
-        @media (prefers-reduced-motion: no-preference) {
-          animation: runningAnimation 2s linear infinite;
+        .bolt-header-title {
+          font-size: 16px;
+          font-weight: 600;
         }
       }
     }
 
-    /* Queued, cancelled, skipped and not started: a ring glyph, inset in its tile. */
-    &.neutral {
-      padding: 6px;
-      color: var(--bado-text-muted);
-    }
-  }
+    table.bolt-table {
+      border-collapse: separate;
+      border-spacing: 0 4px;
 
-  svg.bolt-status.icon-large-margin {
-    width: 34px;
-    height: 34px;
-    margin-right: 16px;
+      thead th {
+        border-bottom-color: transparent;
+      }
 
-    &.neutral {
-      padding: 8px;
-    }
-  }
+      .bolt-table-row .bolt-table-cell {
+        border-top: 0;
+        background-color: var(--bado-row, transparent);
 
-  /* Stages on Runs. */
-  .stage-cell svg.bolt-status {
-    width: 26px;
-    height: 26px;
+        @media (prefers-reduced-motion: no-preference) {
+          transition: background-color 120ms;
+        }
 
-    &.neutral {
-      padding: 5px;
-    }
-  }
+        &:first-child {
+          border-radius: var(--bado-radius-dialog) 0 0 var(--bado-radius-dialog);
+        }
 
-  /* Rows that want attention. */
-  tr.bolt-table-row {
-    /* The row's own status, not a stage's. */
-    --bado-row: transparent;
+        &:last-child {
+          border-radius: 0 var(--bado-radius-dialog) var(--bado-radius-dialog) 0;
+        }
+      }
 
-    &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).failed) {
-      --bado-row: color-mix(
-        in srgb,
-        var(--bado-status-failed) var(--bado-status-wash),
-        transparent
-      );
-    }
+      /* Azure DevOps marks the focused row on its cell borders, which are gone here. */
+      .bolt-table-row:focus-visible {
+        border-radius: var(--bado-radius-dialog);
+        outline: 2px solid var(--bado-accent);
+        outline-offset: -2px;
+      }
 
-    &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).warning) {
-      --bado-row: color-mix(
-        in srgb,
-        var(--bado-status-warning) var(--bado-status-wash),
-        transparent
-      );
+      .bolt-table-row:hover {
+        background-color: transparent;
+
+        .bolt-table-cell {
+          background-image: linear-gradient(var(--bado-hover), var(--bado-hover));
+        }
+      }
+
+      .pipelines-cell {
+        height: 76px;
+      }
     }
 
-    &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).active) {
-      --bado-row: color-mix(
-        in srgb,
-        var(--bado-status-waiting) var(--bado-status-wash),
-        transparent
-      );
+    /* Two lines per cell, with air between them. */
+    .bolt-table-two-line-cell-item + .bolt-table-two-line-cell-item {
+      margin-top: 6px;
     }
 
-    &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).animate),
-    &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).small-animate) {
-      --bado-row: color-mix(
-        in srgb,
-        var(--bado-status-running) var(--bado-status-wash),
-        transparent
-      );
-    }
-  }
-
-  /* Light: the usual muted grey falls short of 4.5:1 on a hovered, washed row. */
-  &:where([data-bado-theme="light"]) tr.bolt-table-row {
-    --bado-text-muted: color-mix(in srgb, var(--bado-text) 80%, transparent);
-    --text-secondary-color: var(--bado-text-muted);
-  }
-
-  /* All: folders and the pipelines in them. */
-  table.pipelines-tree {
-    border-spacing: 0 2px;
-
-    .bolt-table-cell {
-      height: 44px;
+    /* The pipeline name, or on Runs the commit message. */
+    .bolt-table-two-line-cell .font-weight-semibold,
+    .bolt-table-two-line-cell .fontWeightSemiBold {
+      font-size: 15px;
+      font-weight: 600;
     }
 
-    .pipeline-name {
+    /* The name's link has side padding, which would indent it from the line below. */
+    .bolt-table-two-line-cell .font-weight-semibold > .bolt-table-link,
+    .bolt-table-two-line-cell .bolt-table-link.fontWeightSemiBold {
+      margin-inline: -4px 0;
+      padding-inline: 4px;
+    }
+
+    /* Recent: the last run's title, quieter than the pipeline name beside it. */
+    .bolt-table-two-line-cell .bolt-table-inline-link {
       font-size: 14px;
-      font-weight: 500;
     }
 
-    .pipelines-folder-icon {
-      display: inline-grid;
-      width: 28px;
-      height: 28px;
-      margin-right: 12px;
-      place-items: center;
+    .bolt-table-two-line-cell .secondary-text,
+    .bolt-table-two-line-cell time,
+    .bolt-table-two-line-cell .bolt-time-item {
+      color: var(--bado-text-muted);
+      font-size: 13px;
+    }
+
+    .bolt-table-two-line-cell .secondary-text > .fluent-icons-enabled:first-child,
+    .bolt-table-two-line-cell .fontSize > .fluent-icons-enabled {
+      color: var(--bado-text-muted);
+      opacity: 0.8;
+    }
+
+    /* Branch and commit as chips, which keep their text when the line is crowded. */
+    .secondary-text > .monospaced-text {
+      flex-shrink: 0;
+      max-width: 45%;
+      margin-left: 8px;
+      padding: 1px 8px;
+      border-radius: var(--bado-radius-control);
+      background-color: var(--bado-hover);
+      font-size: 12px;
+    }
+
+    .secondary-text > .monospaced-text:hover {
+      background-color: var(--bado-selected);
+    }
+
+    /*
+   * Runs: the description is bare text that cannot be cut short, so it pushed everything after it
+   * out of the cell. Who ran it, the branch and the commit get a line of their own.
+   */
+    .runs-table .secondary-text:has(> .monospaced-text) {
+      position: relative;
+      flex-wrap: wrap;
+      padding-left: 19px;
+      row-gap: 6px;
+
+      &::after {
+        content: "";
+        order: 1;
+        flex-basis: 100%;
+        height: 0;
+        margin-top: -6px;
+      }
+
+      /* Out of the flow, so a long description does not drop below it. */
+      > .fluent-icons-enabled:first-child {
+        position: absolute;
+        left: 0;
+      }
+
+      > .text-ellipsis,
+      > .monospaced-text,
+      > .monospaced-text ~ * {
+        order: 2;
+      }
+
+      > .text-ellipsis {
+        flex: none;
+        margin-right: 8px;
+      }
+
+      > .text-ellipsis + .monospaced-text {
+        margin-left: 0;
+      }
+
+      > .fluent-icons-enabled:last-child {
+        margin-left: 8px;
+      }
+    }
+
+    /* Runs rows carry a third line. */
+    table.bolt-table.runs-table .pipelines-cell {
+      height: 96px;
+    }
+
+    /* Status: the glyph alone in a tile of its own colour. */
+    table.bolt-table svg.bolt-status {
+      box-sizing: border-box;
       border-radius: var(--bado-radius-card);
       background-color: color-mix(in srgb, currentcolor 15%, transparent);
-    }
 
-    svg.bolt-status {
-      width: 28px;
-      height: 28px;
-      margin-right: 12px;
+      circle {
+        fill: transparent;
+      }
 
+      path {
+        fill: currentcolor;
+      }
+
+      &.success {
+        color: var(--bado-status-success);
+      }
+
+      &.failed {
+        color: var(--bado-status-failed);
+      }
+
+      &.warning {
+        color: var(--bado-status-warning);
+      }
+
+      &.active {
+        color: var(--bado-status-waiting);
+      }
+
+      /* Running spins, waiting for approval does not: both are "active" to Azure DevOps. */
+      &.active.animate,
+      &.active.small-animate {
+        color: var(--bado-status-running);
+        /* Only the arcs turn, not the tile. */
+        animation: none;
+
+        .bolt-status-running-arcs {
+          transform-box: view-box;
+          transform-origin: 50% 50%;
+
+          @media (prefers-reduced-motion: no-preference) {
+            animation: runningAnimation 2s linear infinite;
+          }
+        }
+      }
+
+      /* Queued, cancelled, skipped and not started: a ring glyph, inset in its tile. */
       &.neutral {
         padding: 6px;
+        color: var(--bado-text-muted);
+      }
+    }
+
+    svg.bolt-status.icon-large-margin {
+      width: 34px;
+      height: 34px;
+      margin-right: 16px;
+
+      &.neutral {
+        padding: 8px;
+      }
+    }
+
+    /* Stages on Runs. */
+    .stage-cell svg.bolt-status {
+      width: 26px;
+      height: 26px;
+
+      &.neutral {
+        padding: 5px;
+      }
+    }
+
+    /* Rows that want attention. */
+    tr.bolt-table-row {
+      /* The row's own status, not a stage's. */
+      --bado-row: transparent;
+
+      &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).failed) {
+        --bado-row: color-mix(
+          in srgb,
+          var(--bado-status-failed) var(--bado-status-wash),
+          transparent
+        );
+      }
+
+      &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).warning) {
+        --bado-row: color-mix(
+          in srgb,
+          var(--bado-status-warning) var(--bado-status-wash),
+          transparent
+        );
+      }
+
+      &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).active) {
+        --bado-row: color-mix(
+          in srgb,
+          var(--bado-status-waiting) var(--bado-status-wash),
+          transparent
+        );
+      }
+
+      &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).animate),
+      &:has(svg.bolt-status:is(.icon-large-margin, .pipelines-tree svg).small-animate) {
+        --bado-row: color-mix(
+          in srgb,
+          var(--bado-status-running) var(--bado-status-wash),
+          transparent
+        );
+      }
+    }
+
+    /* The usual muted grey falls short of 4.5:1 on a hovered, washed row. */
+    tr.bolt-table-row {
+      --bado-text-muted: color-mix(in srgb, var(--bado-text) 80%, transparent);
+      --text-secondary-color: var(--bado-text-muted);
+    }
+
+    /* All: folders and the pipelines in them. */
+    table.pipelines-tree {
+      border-spacing: 0 2px;
+
+      .bolt-table-cell {
+        height: 44px;
+      }
+
+      .pipeline-name {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .pipelines-folder-icon {
+        display: inline-grid;
+        width: 28px;
+        height: 28px;
+        margin-right: 12px;
+        place-items: center;
+        border-radius: var(--bado-radius-card);
+        background-color: color-mix(in srgb, currentcolor 15%, transparent);
+      }
+
+      svg.bolt-status {
+        width: 28px;
+        height: 28px;
+        margin-right: 12px;
+
+        &.neutral {
+          padding: 6px;
+        }
       }
     }
   }
@@ -415,11 +419,11 @@ html[data-bado-page="pipelines-list"] {
     }
 
     /* The theme's status hues may be unreadable on the system background: the shapes remain. */
-    svg.bolt-status path {
+    .pipelines-page table.bolt-table svg.bolt-status path {
       fill: CanvasText;
     }
 
-    table.bolt-table .bolt-table-row:focus-visible {
+    .pipelines-page table.bolt-table .bolt-table-row:focus-visible {
       outline-color: Highlight;
     }
 
