@@ -1,0 +1,40 @@
+/* Inputs and filter bars: a visible 1px border and a 2px accent ring on focus. */
+html[data-bado] {
+  /* :where() keeps this weak, so fields Azure DevOps draws without a border (editable titles,
+     the file path) stay that way. */
+  :where(.bolt-textfield:not(.editable)) {
+    border-color: var(--bado-selected);
+    border-radius: var(--bado-radius-card);
+  }
+
+  .bolt-textfield.focused,
+  .bolt-textfield.focused.focus-treatment {
+    border-color: var(--bado-accent);
+    box-shadow: 0 0 0 1px var(--bado-accent);
+    animation: none;
+  }
+
+  .bolt-textfield-icon {
+    color: var(--bado-text-muted);
+  }
+
+  .vss-FilterBar,
+  .bolt-filterbar-white {
+    background-color: var(--bado-bg);
+    box-shadow: none;
+  }
+
+  .vss-FilterBar {
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-dialog);
+  }
+
+  /* Filter bar fields sit beside borderless dropdowns, and match them. */
+  .vss-FilterBar .bolt-textfield:not(.focused) {
+    border-color: transparent;
+  }
+
+  .bolt-tabbar .vss-FilterBar {
+    border: 0;
+  }
+}

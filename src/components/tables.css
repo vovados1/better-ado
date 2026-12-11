@@ -1,0 +1,31 @@
+/* Tables, lists and trees: hairlines between rows, quiet headers, hover fill. */
+html[data-bado] {
+  .bolt-table-header-cell-content {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .bolt-table-link.bolt-link,
+  .bolt-table-link.bolt-link:visited {
+    border-radius: var(--bado-radius-control);
+  }
+
+  .bolt-table-link.bolt-link:hover {
+    background-color: var(--bado-hover);
+  }
+
+  .bolt-table-row .bolt-table-cell {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The vss list used by some Boards views. */
+  .vss-DetailsList--layout .ms-DetailsRow {
+    border-bottom: 1px solid var(--bado-line);
+  }
+
+  .vss-DetailsList--layout .ms-DetailsHeader {
+    border-bottom: 1px solid var(--bado-line);
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,54 @@
+/* Menus, callouts, dialogs and panels: the only things that float, so the only shadows. */
+html[data-bado] {
+  .bolt-callout-content {
+    background-color: var(--bado-bg-raised);
+  }
+
+  .bolt-contextual-menu,
+  .bolt-callout-content.bolt-callout-shadow:not(
+    .bolt-dialog-callout-content,
+    .bolt-panel-callout-content
+  ) {
+    border-radius: var(--bado-radius-card);
+    box-shadow: var(--bado-shadow);
+  }
+
+  .bolt-menuitem-row:not(.bolt-menuitem-header, .bolt-menuitem-divider):hover,
+  .bolt-menuitem-row.expanded {
+    background-color: var(--bado-hover);
+  }
+
+  .bolt-menuitem-divider-content {
+    background-color: var(--bado-line);
+  }
+
+  .bolt-menuitem-header {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .bolt-dialog-callout-content,
+  .bolt-panel-callout-content {
+    border-radius: var(--bado-radius-dialog);
+  }
+
+  .bolt-dialog-callout-content.bolt-callout-shadow,
+  .bolt-panel-callout-content.bolt-callout-shadow {
+    border: 0;
+    box-shadow: var(--bado-shadow);
+  }
+
+  .bolt-panel-callout-content.bolt-panel-fullscreen {
+    border-radius: 0;
+  }
+
+  .bolt-panel-separator {
+    background-color: var(--bado-line);
+  }
+
+  .bolt-header-title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}

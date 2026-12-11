@@ -1,0 +1,40 @@
+/* Shared by the Repos pages: a roomy header, GitHub-style reference chips, and a centred
+   column for the list pages. Diffs and the board keep the full width. */
+html[data-bado][data-bado-page^="repos-"] {
+  .bolt-header-title.l {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  /* A boxed table's header row reads as the box's title bar. */
+  .bolt-table-card .bolt-table-header-row > *,
+  .bolt-card .bolt-table-header-row > * {
+    background-color: var(--bado-bg-subtle);
+  }
+
+  /* Commit ids: muted monospace that reads as a link on hover. */
+  .bolt-table-link:is(.monospaced-m, .monospaced-text),
+  .monospaced-xs {
+    color: var(--bado-text-muted);
+    font-family: var(--bado-font-code);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .bolt-table-link:is(.monospaced-m, .monospaced-text):hover {
+    color: var(--bado-accent);
+  }
+}
+
+/* Padding on the page, not widths on its children: their own margins stay as they were. */
+html[data-bado]:is(
+    [data-bado-page="repos-pr-list"],
+    [data-bado-page="repos-branches"],
+    [data-bado-page="repos-tags"],
+    [data-bado-page="repos-pushes"]
+  )
+  .bolt-page,
+html[data-bado][data-bado-page="repos-commits"] .bolt-page:has(.repos-commits-table) {
+  box-sizing: border-box;
+  padding-inline: max(0px, (100% - 1216px) / 2);
+}

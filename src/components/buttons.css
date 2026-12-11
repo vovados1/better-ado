@@ -1,0 +1,36 @@
+/* Buttons: one filled primary per view, the rest borderless with a hover fill. */
+html[data-bado] {
+  .bolt-button {
+    border-radius: var(--bado-radius-card);
+    font-weight: 500;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 120ms,
+        color 120ms;
+    }
+  }
+
+  .bolt-button:not(.primary, .danger, .subtle, .disabled, .bolt-link-button) {
+    background-color: var(--bado-hover);
+  }
+
+  .bolt-button:not(.primary, .danger, .disabled):hover,
+  .bolt-button:not(.primary, .danger).active,
+  .bolt-button:not(.primary, .danger).expanded {
+    background-color: var(--bado-selected);
+  }
+
+  .bolt-button.subtle:not(:hover, .active, .expanded),
+  .bolt-button.bolt-link-button:not(.primary, :hover) {
+    background-color: transparent;
+  }
+
+  .bolt-button.primary:not(.disabled) {
+    background-color: var(--bado-accent-fill);
+  }
+
+  .bolt-button.primary:not(.disabled):hover {
+    filter: brightness(1.1);
+  }
+}

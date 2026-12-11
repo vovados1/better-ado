@@ -1,0 +1,38 @@
+/* Tabs: text with a 2px underline in the text colour on the active one. */
+html[data-bado] {
+  .bolt-tab {
+    color: var(--bado-text-muted);
+    font-weight: 500;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: color 120ms;
+    }
+  }
+
+  .bolt-tab:hover,
+  .bolt-tab.selected {
+    color: var(--bado-text);
+  }
+
+  .bolt-tab.selected .bolt-tab-text {
+    font-weight: 500;
+  }
+
+  /* Azure DevOps draws the underline with the accent colour on the tab or a child. */
+  .bolt-tabbar {
+    --communication-background: var(--bado-text);
+  }
+
+  .vss-PivotBar--bar .ms-Pivot-link {
+    color: var(--bado-text-muted);
+    font-weight: 500;
+  }
+
+  .vss-PivotBar--bar .ms-Pivot-link.is-selected {
+    color: var(--bado-text);
+  }
+
+  .vss-PivotBar--bar .ms-Pivot-link.is-selected::before {
+    background-color: var(--bado-text);
+  }
+}

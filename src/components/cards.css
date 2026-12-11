@@ -1,0 +1,16 @@
+/* Cards: a hairline and a radius instead of a shadow. */
+html[data-bado] {
+  .bolt-card {
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-dialog);
+  }
+
+  /* Not while focused: Azure DevOps may draw the focus ring as a shadow. */
+  .bolt-card:not(:focus, .focused) {
+    box-shadow: none;
+  }
+
+  .bolt-card.bolt-card-white {
+    background-color: var(--bado-bg);
+  }
+}

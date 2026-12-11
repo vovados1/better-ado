@@ -1,0 +1,18 @@
+/* Pills: soft tinted fill, no border. Pills with their own colour (work item tags, status)
+   set it inline and keep it, and so do pills that state a status. */
+html[data-bado] {
+  .bolt-pill {
+    border-color: transparent;
+    font-weight: 500;
+  }
+
+  .bolt-pill:is(.standard, .outlined):not([class*="status"]) {
+    background-color: var(--bado-selected);
+    color: var(--bado-text);
+  }
+
+  .bolt-pill:is(.standard, .outlined).clickable:not([class*="status"]):hover {
+    background-color: var(--bado-selected);
+    filter: brightness(1.15);
+  }
+}
