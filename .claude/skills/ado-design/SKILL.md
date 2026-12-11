@@ -12,7 +12,9 @@ choices modelled on Notion's look, not an official Notion specification.
 
 1. Remove before adding. Drop a border, fill or shadow before restyling it.
 2. Separate with space first, a hairline second, a card last.
-3. One accent colour, for primary actions, links, focus and selection only.
+3. One accent colour, for primary actions, links, focus and selection only. The left
+   navigation is the exception: each section has its own hue (`--bado-nav-*`) for its icon,
+   guide line and current page.
 4. Status colour carries meaning (build, PR vote, work item type). Never remove it or
    replace it with decoration.
 5. Keep density. This is a work tool: rows stay scannable and nothing gets hidden.

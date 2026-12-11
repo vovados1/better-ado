@@ -13,6 +13,14 @@ html[data-bado] {
   --bado-danger: #c4372f;
   --bado-shadow: 0 0 0 1px var(--bado-line), 0 4px 12px rgb(15 15 15 / 0.1);
 
+  /* Left navigation: one hue per section. */
+  --bado-nav-overview: #2563c9;
+  --bado-nav-boards: #1c7a51;
+  --bado-nav-repos: #bc4a1f;
+  --bado-nav-pipelines: #6d47c9;
+  --bado-nav-test: #aa338a;
+  --bado-nav-artifacts: #8a5d08;
+
   /* Code: GitHub's syntax and diff colours, on our own background. */
   --bado-code-text: #1f2328;
   --bado-code-gutter: #6e7781;
@@ -74,6 +82,14 @@ html[data-bado][data-bado-theme="dark"] {
   --bado-text-muted: rgb(255 255 255 / 0.55);
   --bado-accent: #529cca;
   --bado-danger: #ff7369;
+
+  /* Left navigation: one hue per section. */
+  --bado-nav-overview: #6ea8fe;
+  --bado-nav-boards: #4cc38a;
+  --bado-nav-repos: #ff8a65;
+  --bado-nav-pipelines: #a78bfa;
+  --bado-nav-test: #e879c9;
+  --bado-nav-artifacts: #f2b84b;
 
   --bado-code-text: #e6edf3;
   --bado-code-gutter: #7d8590;
