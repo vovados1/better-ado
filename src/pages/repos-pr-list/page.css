@@ -1,0 +1,38 @@
+/* Repos > Pull requests: one boxed list, title first and everything else quiet. */
+html[data-bado-page="repos-pr-list"] {
+  .bolt-page > .bolt-header {
+    padding-top: 32px;
+  }
+
+  .repos-pr-section-card .bolt-card-content {
+    padding: 0;
+  }
+
+  .repos-pr-section-card .bolt-table-cell-content {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .repos-pr-section-card .bolt-table-two-line-cell-item {
+    padding: 2px 0;
+  }
+
+  .repos-pr-section-card .bolt-table-two-line-cell-item .body-l {
+    font-size: 14px;
+  }
+
+  .repos-pr-section-card .secondary-text {
+    font-size: 12px;
+  }
+
+  .repos-pr-section-card time,
+  .repos-pr-list-comment-count {
+    color: var(--bado-text-muted);
+  }
+
+  /* "New since you last looked" keeps its bar, a little finer. */
+  .repos-pr-section-card .bolt-list-row-marked .bolt-list-cell:first-child {
+    box-shadow: inset 2px 0 0 var(--bado-accent);
+    border-left-color: transparent;
+  }
+}
