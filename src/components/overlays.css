@@ -52,3 +52,37 @@ html[data-bado] {
     letter-spacing: -0.01em;
   }
 }
+
+/*
+ * The work item view: its dialog frame, and the menus and pickers opened from it. These render
+ * outside the form, so they are matched while a work item is open.
+ */
+html[data-bado] .work-item-form-dialog {
+  /* Shows under the form, in the strip that holds the resize grip. */
+  background-color: var(--bado-bg);
+}
+
+html[data-bado]:has(.work-item-form-page) {
+  .bolt-contextual-menu,
+  .bolt-dropdown,
+  .bolt-identitypickerdropdown-callout {
+    border-radius: var(--bado-radius-dialog);
+  }
+
+  :is(.bolt-menu-container, .bolt-dropdown-list-box-container) {
+    padding-inline: 4px;
+  }
+
+  :is(.bolt-menuitem-row, .bolt-list-box-row) > :first-child {
+    border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+  }
+
+  :is(.bolt-menuitem-row, .bolt-list-box-row) > :last-child {
+    border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+  }
+
+  .bolt-identitypickerdropdown-item {
+    margin-inline: 4px;
+    border-radius: var(--bado-radius-card);
+  }
+}

@@ -1,56 +1,351 @@
 /*
- * The work item form, as a full page and as the dialog over boards, backlogs and queries: a
- * large title, quiet fields, flat bordered comments. Everything is scoped to the form's own root.
+ * The work item form, as a full page and as the dialog over boards, backlogs and queries. The
+ * header is washed in the work item type colour, the fields below it are chips, the text reads
+ * as a document, and planning and links sit in a side panel. Everything is scoped to the form's
+ * own root; the dialog frame and the menus are in components/overlays.css.
  */
+
 html[data-bado] .work-item-form-page {
-  /* The work item type colour, as a mark. */
-  .work-item-form-header-type-deco {
-    border-left-width: 4px;
+  --bado-wit-ink: var(--bado-wit, var(--bado-text));
+  --bado-wit-tint: color-mix(in srgb, var(--bado-wit, var(--bado-text-muted)) 14%, transparent);
+  --bado-wit-wash: 0.08;
+
+  /*
+   * The type name and the current tab use a readable shade of the type colour. Azure DevOps only
+   * gives the colour inline, so the default types are matched by value; others stay neutral.
+   */
+  &:has(
+    .work-item-form-header-type-deco[style*="(255, 123, 0)"],
+    .work-item-form-header-type-deco[style*="(224, 108, 0)"]
+  ) {
+    --bado-wit: var(--bado-wit-epic);
   }
 
-  /* The type and id line above the title. */
+  &:has(.work-item-form-header-type-deco[style*="(119, 59, 147)"]) {
+    --bado-wit: var(--bado-wit-feature);
+  }
+
+  &:has(.work-item-form-header-type-deco[style*="(0, 156, 204)"]) {
+    --bado-wit: var(--bado-wit-story);
+  }
+
+  &:has(.work-item-form-header-type-deco[style*="(204, 41, 61)"]) {
+    --bado-wit: var(--bado-wit-bug);
+  }
+
+  &:has(.work-item-form-header-type-deco[style*="(242, 203, 29)"]) {
+    --bado-wit: var(--bado-wit-task);
+  }
+
+  /* Header. The type bar Azure DevOps draws is stretched behind it and faded: that works for
+     any type colour, custom ones too. */
+  > .flex-row:has(> .work-item-form-header-type-deco) {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--bado-wit, var(--bado-text-muted)) 28%, transparent);
+  }
+
+  .work-item-form-header-type-deco {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-left-width: 200vw;
+    opacity: var(--bado-wit-wash);
+    pointer-events: none;
+  }
+
+  .work-item-form-header {
+    padding: 8px 12px 8px 16px;
+  }
+
+  /* The type and id line: the icon in a tile of its own colour. */
+  .work-item-form-header > .body-s [role="img"] {
+    display: inline-grid;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    place-items: center;
+    border-radius: var(--bado-radius-card);
+    background-color: color-mix(in srgb, currentcolor 18%, transparent);
+
+    .work-item-type-icon {
+      margin: 0;
+      font-size: 16px;
+
+      /* Story and task colours are too pale on their own tint. */
+      filter: brightness(0.65);
+    }
+  }
+
+  /* Azure DevOps writes the type in capitals. Only the default types are re-cased, so a custom
+     name keeps its own; the text itself is left alone. */
+  &:has(
+      .work-item-form-header-type-deco:is(
+        [style*="(255, 123, 0)"],
+        [style*="(224, 108, 0)"],
+        [style*="(119, 59, 147)"],
+        [style*="(0, 156, 204)"],
+        [style*="(204, 41, 61)"],
+        [style*="(242, 203, 29)"]
+      )
+    )
+    .work-item-form-header
+    > .body-s
+    a.bolt-link {
+    text-transform: lowercase;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
   .work-item-form-header > .body-s a.bolt-link {
-    color: var(--bado-text-muted);
+    align-self: center;
+    color: var(--bado-wit, var(--bado-text-muted));
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   /* The id is bare text beside the title field. */
   .work-item-form-header > .body-xl {
     color: var(--bado-text-muted);
-    font-size: 20px;
+    font-size: 16px;
     font-variant-numeric: tabular-nums;
   }
 
-  .work-item-title-textfield .bolt-textfield-input {
-    color: var(--bado-text);
-    font-size: 24px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .work-item-title-textfield {
+    border-radius: var(--bado-radius-card);
+
+    &:not(.focused) {
+      background-color: transparent;
+    }
+
+    &:hover:not(.focused, .bolt-textfield-error, .bolt-textfield-warning) {
+      border-color: var(--bado-line-strong);
+    }
+
+    .bolt-textfield-input {
+      color: var(--bado-text);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
   }
 
-  /* State, area and iteration: no band behind them, a hairline below. */
-  .work-item-form-subheader {
-    border-bottom: 1px solid var(--bado-line);
-    background-color: var(--bado-bg);
+  /* Assignee, comments and tags sit on one line with the actions. */
+  .work-item-form-header > div:has(> .work-item-header-command-bar) {
+    > :is(.inline-flex-row, .wif-comment-count-link) {
+      min-height: 32px;
+      align-items: center;
+      vertical-align: middle;
+    }
+
+    .work-item-tag-picker {
+      vertical-align: middle;
+    }
+
+    .work-item-assignment-dropdown:not(.focused) {
+      background-color: transparent;
+    }
+
+    .bolt-pill {
+      margin-bottom: 0;
+      border-radius: var(--bado-radius-control);
+      background-color: var(--bado-selected);
+    }
+
+    .work-item-tag-picker > button {
+      margin-bottom: 0;
+    }
   }
 
-  /* Details, history, links, attachments: the same tabs as everywhere else, without boxes. */
-  .wif-tabbar.bolt-tabbar {
+  /* Nothing to save yet: no box, so the blue button appears only when there is. */
+  .work-item-header-command-bar .bolt-button.primary.disabled,
+  .work-item-header-command-bar .bolt-split-button-divider.disabled {
     background-color: transparent;
   }
 
-  .wif-tabbar.bolt-tabbar .bolt-tab {
-    border-color: transparent;
+  /* State, reason, area and iteration: a row of chips, with the tabs on the line below. */
+  .work-item-form-subheader {
+    row-gap: 8px;
+    padding: 8px 12px 0 16px;
+    border-bottom: 1px solid var(--bado-line);
+    background-color: var(--bado-bg);
+
+    > div:not(.wif-tabbar-container) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+      margin-right: 8px;
+      padding: 0;
+    }
+
+    > div:not(.wif-tabbar-container, .wif-node-dropdowns) > .flex-row {
+      flex: 0 1 190px;
+    }
+
+    > .wif-node-dropdowns {
+      flex: 1 1 420px;
+      margin-right: 0;
+
+      > .flex-row {
+        flex: 1 1 240px;
+      }
+    }
+
+    /* One chip. Its edge below is what marks it as a field. */
+    > div:not(.wif-tabbar-container) > .flex-row {
+      min-width: 0;
+      padding: 6px 4px 3px 8px;
+      border: 1px solid var(--bado-line);
+      border-bottom-color: var(--bado-line-strong);
+      border-radius: var(--bado-radius-card);
+      background-color: var(--bado-bg-subtle);
+
+      &:hover {
+        border-color: var(--bado-line-strong);
+      }
+
+      &:focus-within {
+        border-color: var(--bado-accent);
+        box-shadow: 0 0 0 1px var(--bado-accent);
+      }
+
+      &:has(.readOnly) {
+        border: 1px dashed var(--bado-line);
+        background-color: transparent;
+      }
+
+      &:has(.bolt-textfield-warning) {
+        border-color: var(--status-warning-text);
+      }
+
+      &:has(.bolt-textfield-error, [aria-invalid="true"]) {
+        border-color: var(--bado-danger);
+      }
+
+      > .flex-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        min-width: 0;
+        align-items: center;
+      }
+
+      .work-item-control-label {
+        grid-column: 1 / -1;
+        width: auto;
+        min-height: 0;
+        font-size: 12px;
+      }
+
+      .work-item-control-before-content {
+        grid-column: 1;
+        width: auto;
+
+        &:has(*) {
+          padding-right: 4px;
+        }
+      }
+
+      .work-item-control-label ~ :last-child {
+        grid-column: 2;
+        min-width: 0;
+      }
+
+      /* The chip draws the box and the focus ring. */
+      .bolt-textfield {
+        border-color: transparent;
+        background-color: transparent;
+        box-shadow: none;
+      }
+
+      .bolt-textfield-input {
+        padding: 2px 0;
+      }
+    }
+
+    > .wif-tabbar-container {
+      flex: 1 0 100%;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 12px;
+      padding: 0;
+
+      > .body-s {
+        flex-grow: 0;
+        min-width: 0;
+        align-items: center;
+      }
+    }
   }
 
+  /* Details, history, links, attachments: rounded highlights, as in the left navigation. */
+  .wif-tabbar.bolt-tabbar {
+    align-self: center;
+    padding-bottom: 8px;
+    background-color: transparent;
+
+    .bolt-tabbar-tabs {
+      gap: 4px;
+    }
+
+    .bolt-tab {
+      min-height: 30px;
+      height: 30px;
+      margin: 0;
+      padding: 0 10px;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--bado-radius-card);
+
+      &:hover {
+        background-color: var(--bado-hover);
+      }
+
+      &.selected {
+        background-color: var(--bado-wit-tint);
+        color: var(--bado-wit-ink);
+        font-weight: 600;
+      }
+
+      /* The fill replaces the underline. */
+      &.selected::after,
+      &.selected .bolt-tab-inner-container::after {
+        display: none;
+      }
+
+      &.selected :is(.bolt-tab-text, .bolt-tab-icon) {
+        font-weight: 600;
+      }
+
+      .bolt-tab-inner-container {
+        padding: 0;
+        border: 0;
+      }
+    }
+  }
+
+  /* Section titles. */
   .work-item-form-collapsible-section .work-item-form-collapsible-header {
-    border-bottom-color: var(--bado-line);
+    min-height: 32px;
+    align-items: center;
+    border-bottom-color: transparent;
+
+    [role="heading"] {
+      font-size: 14px;
+      font-weight: 600;
+    }
   }
 
   /* The header folds its section, so it still answers the pointer, without turning blue. */
   .work-item-form-collapsible-section .work-item-form-collapsible-header:hover {
-    border-bottom-color: var(--bado-text-muted);
+    border-bottom-color: var(--bado-line);
     color: var(--bado-text);
   }
 
@@ -58,12 +353,216 @@ html[data-bado] .work-item-form-page {
     color: var(--bado-text-muted);
   }
 
+  :is(.work-item-form-first-section, .work-item-form-discussion) {
+    padding-inline: 4px 8px;
+
+    .work-item-form-collapsible-header [role="heading"] {
+      font-size: 16px;
+    }
+  }
+
+  /*
+   * The side panel: each group is a card. Planning, deployment, development and related work get
+   * a tinted tile in the hue of their part of the product, found by the id built from the title.
+   */
+  .work-item-grid .work-item-form-right {
+    align-content: start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--bado-radius-dialog);
+    background-color: var(--bado-bg-subtle);
+
+    .work-item-form-group {
+      --background-color: var(--bado-bg-raised);
+
+      margin-bottom: 8px;
+      padding: 8px 12px 12px;
+      border: 1px solid var(--bado-line);
+      border-radius: var(--bado-radius-card);
+      background-color: var(--bado-bg-raised);
+    }
+
+    .work-item-form-section {
+      min-width: 0;
+    }
+  }
+
+  .work-item-form-collapsible-section:has(> [id^="__bolt-Planning"]) {
+    --bado-section-hue: var(--bado-nav-boards);
+    --bado-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  }
+
+  .work-item-form-collapsible-section:has(> [id^="__bolt-Deployment"]) {
+    --bado-section-hue: var(--bado-nav-pipelines);
+    --bado-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15l-3-3a22 22 0 0 1 2-4 12.9 12.9 0 0 1 11-6c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5'/%3E%3C/svg%3E");
+  }
+
+  .work-item-form-collapsible-section:has(> [id^="__bolt-Development"]) {
+    --bado-section-hue: var(--bado-nav-repos);
+    --bado-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18 5.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 8.5v7M18 10.5c0 5-7 3-10 6'/%3E%3C/svg%3E");
+  }
+
+  .work-item-form-collapsible-section:has(> [id^="__bolt-Related-Work"]) {
+    --bado-section-hue: var(--bado-nav-overview);
+    --bado-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1'/%3E%3C/svg%3E");
+  }
+
+  .work-item-form-right
+    .work-item-form-collapsible-section:has(
+      > :is(
+          [id^="__bolt-Planning"],
+          [id^="__bolt-Deployment"],
+          [id^="__bolt-Development"],
+          [id^="__bolt-Related-Work"]
+        )
+    )
+    [role="heading"] {
+    position: relative;
+    padding-left: 32px;
+    line-height: 24px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    &::before {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--bado-radius-card);
+      background-color: color-mix(in srgb, var(--bado-section-hue) 16%, transparent);
+    }
+
+    &::after {
+      width: 14px;
+      height: 14px;
+      margin: 5px;
+      background-color: var(--bado-section-hue);
+      mask: var(--bado-section-icon) center / contain no-repeat;
+    }
+  }
+
+  .workitemcontrol-label {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+  }
+
+  /*
+   * Fields. A faint fill and an edge below, so an empty one can be seen; a full edge on hover,
+   * the accent ring on focus (components/inputs.css), red when Azure DevOps marks an error.
+   */
+  /* The grid is named to outrank Azure DevOps, which hides the box of its dropdowns. */
+  .work-item-grid.work-item-form-tab .work-item-form-control-content {
+    .bolt-textfield:not(.focused, .disabled, .bolt-textfield-error, .bolt-textfield-warning) {
+      border-color: transparent transparent var(--bado-line-strong);
+      background-color: var(--bado-hover);
+
+      &:hover {
+        border-color: var(--bado-line-strong);
+      }
+    }
+
+    .bolt-textfield.disabled {
+      border: 1px dashed var(--bado-line);
+      background-color: transparent;
+    }
+
+    .bolt-textfield:has([aria-invalid="true"]):not(.focused) {
+      border-color: var(--bado-danger);
+    }
+
+    .bolt-textfield-input {
+      padding-left: 8px;
+      background-color: transparent;
+    }
+
+    .bolt-calendar-dropdown-icon {
+      background-color: transparent;
+    }
+
+    /* A long name stays inside its card. */
+    .bolt-textfield {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .bolt-identitypickerdropdown,
+    .bolt-identitypickerdropdown-container {
+      min-width: 0;
+    }
+  }
+
+  /* Azure DevOps hides the box of these fields, error and warning edges included. */
+  .work-item-grid.work-item-form-tab .work-item-form-control-content {
+    .bolt-textfield.bolt-textfield-warning:not(.focused),
+    .bolt-textfield-warning .bolt-textfield:not(.focused) {
+      border-color: var(--status-warning-text);
+    }
+
+    .bolt-textfield.bolt-textfield-error:not(.focused),
+    .bolt-textfield-error .bolt-textfield:not(.focused) {
+      border-color: var(--bado-danger);
+    }
+  }
+
+  .work-item-form-header .work-item-title-textfield:not(.focused) {
+    &.bolt-textfield-warning {
+      border-color: var(--status-warning-text);
+    }
+
+    &.bolt-textfield-error {
+      border-color: var(--bado-danger);
+    }
+  }
+
+  /* Read-only values are still read: muted, not Azure DevOps' faint disabled grey. */
+  .work-item-grid.work-item-form-tab .bolt-textfield.disabled .bolt-textfield-input,
+  .work-item-form-subheader .bolt-textfield.disabled .bolt-textfield-input {
+    color: var(--bado-text-muted);
+  }
+
+  /* Rich text: bare until hovered; a dashed box while empty. */
+  .html-editor .rooster-wrapper {
+    border-radius: var(--bado-radius-card);
+
+    &:hover {
+      border-color: var(--bado-line-strong);
+    }
+
+    &:not(.with-chrome):has(> .rooster-editor.view-mode.show-placeholder) {
+      border: 1px dashed var(--bado-line-strong);
+    }
+
+    &.with-chrome {
+      border: 1px solid var(--bado-line-strong);
+    }
+
+    &.is-focused {
+      border: 1px solid var(--bado-accent);
+      box-shadow: 0 0 0 1px var(--bado-accent);
+    }
+  }
+
+  .html-editor .rooster-editor {
+    padding: 4px 8px;
+    line-height: 1.5;
+  }
+
+  .bolt-zerodata-image,
+  .bolt-zerodata .fabric-icon {
+    color: var(--bado-text-muted);
+  }
+
+  /* Discussion: the avatar beside a soft bubble. */
   .markdown-discussion-comment {
     margin: 12px 0;
-    padding: 12px;
-    border: 1px solid var(--bado-line);
+    padding: 0;
+    border: 0;
     border-radius: var(--bado-radius-card);
-    background-color: var(--bado-bg);
+    background-color: transparent;
   }
 
   /* Not while highlighted: Azure DevOps marks a linked comment with a shadow. */
@@ -71,7 +570,31 @@ html[data-bado] .work-item-form-page {
     box-shadow: none;
   }
 
+  .comment-item-right {
+    --background-color: var(--bado-bg-subtle);
+
+    min-width: 0;
+    flex-grow: 1;
+    padding: 8px 12px 12px;
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-dialog);
+    background-color: var(--bado-bg-subtle);
+
+    .comment-content {
+      margin-bottom: 0;
+    }
+  }
+
+  .discussion-new-comment .comment-editor {
+    margin-top: 0;
+  }
+
+  .comment-markdown-component {
+    border: 1px solid var(--bado-line-strong);
+  }
+
   .comment-header .user-display-name {
+    color: var(--bado-text);
     font-weight: 600;
   }
 
@@ -84,22 +607,118 @@ html[data-bado] .work-item-form-page {
     text-decoration: none;
   }
 
-  /* The state boxes in the history tab's graph. */
-  .work-item-form-history-state-graph .state-node {
-    border-radius: var(--bado-radius-control);
+  /* Development and related work: one hoverable row per link, titles on up to two lines. */
+  .link-type-name {
+    padding-bottom: 4px;
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 600;
   }
 
-  .links-control-zero-state {
+  .compact-links-list .removable-item-container {
+    margin-inline: -4px;
+    padding: 4px;
+    border-radius: var(--bado-radius-card);
+  }
+
+  .compact-links-list .removable-item-container:is(:hover, :focus-within) {
+    background-color: var(--bado-hover);
+  }
+
+  .compact-links-list .artifact-link-container {
+    padding-bottom: 0;
+    white-space: normal;
+
+    .artifact-link {
+      padding-bottom: 0;
+    }
+
+    .artifact-link-link {
+      display: -webkit-box;
+      overflow: hidden;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .artifact-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 4px;
+      color: var(--bado-text-muted);
+      font-size: 12px;
+    }
+  }
+
+  /* Empty states. */
+  .links-control-zero-state,
+  .deployment-control-container .deployments-zero-data {
+    border: 1px dashed var(--bado-line);
+    border-radius: var(--bado-radius-card);
+    background-color: transparent;
+    color: var(--bado-text-muted);
+    font-size: 12px;
+  }
+
+  /* The state boxes in the history tab's graph. */
+  .work-item-form-history-state-graph .state-node {
     border: 1px solid var(--bado-line);
     border-radius: var(--bado-radius-card);
     background-color: var(--bado-bg-subtle);
   }
 
-  .compact-links-list .removable-item-container {
-    border-radius: var(--bado-radius-control);
+  @media (forced-colors: active) {
+    /* A solid slab of the type colour would be behind the text: keep only the bar. */
+    .work-item-form-header-type-deco {
+      right: auto;
+      border-left-width: 4px;
+      opacity: 1;
+    }
+
+    /* Fills are dropped, so the current tab needs an edge. */
+    .wif-tabbar.bolt-tabbar .bolt-tab.selected {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+
+    /* No tiles without fills, so no room is kept for them. */
+    .work-item-form-right .work-item-form-collapsible-section [role="heading"] {
+      padding-left: 0 !important; /* Outranks the tile's own indent, whatever its selector. */
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    /* The state dot says the state. */
+    .state-circle {
+      forced-color-adjust: none;
+    }
+
+    /* A chip's focus ring is a shadow and a border colour, both lost here. */
+    .work-item-form-subheader > div:not(.wif-tabbar-container) > .flex-row:focus-within {
+      outline: 2px solid Highlight;
+    }
+
+    /* Read-only keeps the system's grey, not a colour picked for a white page. */
+    .work-item-grid.work-item-form-tab .bolt-textfield.disabled,
+    .work-item-form-subheader .bolt-textfield.disabled {
+      border-color: GrayText;
+
+      .bolt-textfield-input {
+        color: GrayText;
+      }
+    }
   }
 
-  .compact-links-list .removable-item-container:is(:hover, :focus-within) {
-    background-color: var(--bado-hover);
+  /* Dark: a stronger wash, and the icon lighter than its type colour instead of darker. */
+  :where(html[data-bado-theme="dark"]) & {
+    --bado-wit-wash: 0.11;
+
+    .work-item-form-header > .body-s [role="img"] .work-item-type-icon {
+      filter: brightness(1.5);
+    }
   }
 }
