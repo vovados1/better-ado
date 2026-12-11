@@ -1,0 +1,37 @@
+/* Repos > Pushes: dates as small section labels over the pushes of that day. */
+html[data-bado-page="repos-pushes"] {
+  .bolt-page > .bolt-header {
+    padding-top: 8px;
+  }
+
+  .pushes-view-version-dropdown {
+    padding-top: 16px;
+  }
+
+  .pushes-view-version-dropdown .version-dropdown > .bolt-button {
+    border-color: var(--bado-line);
+    font-weight: 600;
+  }
+
+  .bolt-table-row:has(> .title-s) > * {
+    background-color: var(--bado-bg-subtle);
+  }
+
+  .bolt-table-cell.title-s {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .bolt-table-cell.title-s.padding-top-16 {
+    padding-top: 0;
+  }
+
+  .bolt-table-two-line-cell-item .body-l {
+    font-size: 14px;
+  }
+
+  .bolt-table time {
+    color: var(--bado-text-muted);
+  }
+}
