@@ -1,6 +1,6 @@
 # Plan: Repos and Boards
 
-Status: wave 0 in progress; the project summary page is done on `main` as the example for wave 2.
+Status: wave 0 in progress; the project summary page is being redone on `main` as the example for wave 2.
 
 ## Waves
 
