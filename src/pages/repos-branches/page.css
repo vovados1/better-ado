@@ -1,0 +1,34 @@
+/* Repos > Branches: one boxed table with branch names as GitHub's reference chips. */
+html[data-bado-page="repos-branches"] {
+  .bolt-page > .bolt-header {
+    padding-top: 32px;
+  }
+
+  .bolt-tree-cell a.bolt-table-link {
+    padding: 2px 8px;
+    border-radius: var(--bado-radius-card);
+    background-color: var(--bado-code-hunk);
+    color: var(--bado-accent);
+    font-family: var(--bado-font-code);
+    font-size: 12px;
+  }
+
+  .bolt-tree-cell a.bolt-table-link:hover {
+    text-decoration: underline;
+  }
+
+  .bolt-table time {
+    color: var(--bado-text-muted);
+  }
+
+  .repos-behind-text,
+  .repos-ahead-text {
+    color: var(--bado-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .repos-behind-bar,
+  .repos-ahead-bar {
+    border-radius: 2px;
+  }
+}
