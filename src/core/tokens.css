@@ -21,6 +21,14 @@ html[data-bado] {
   --bado-nav-test: #aa338a;
   --bado-nav-artifacts: #8a5d08;
 
+  /* Work item view: a control edge that reaches 3:1, and the type colours as readable text. */
+  --bado-line-strong: rgb(55 53 47 / 0.58);
+  --bado-wit-epic: #9c4600;
+  --bado-wit-feature: #773b93;
+  --bado-wit-story: #00637f;
+  --bado-wit-bug: #b01e2f;
+  --bado-wit-task: #725a00;
+
   /* Code: GitHub's syntax and diff colours, on our own background. */
   --bado-code-text: #1f2328;
   --bado-code-gutter: #6e7781;
@@ -90,6 +98,13 @@ html[data-bado][data-bado-theme="dark"] {
   --bado-nav-pipelines: #a78bfa;
   --bado-nav-test: #e879c9;
   --bado-nav-artifacts: #f2b84b;
+
+  --bado-line-strong: rgb(255 255 255 / 0.4);
+  --bado-wit-epic: #ff9d45;
+  --bado-wit-feature: #ca94e3;
+  --bado-wit-story: #45bde8;
+  --bado-wit-bug: #ff7f8d;
+  --bado-wit-task: #f2cb1d;
 
   --bado-code-text: #e6edf3;
   --bado-code-gutter: #7d8590;
