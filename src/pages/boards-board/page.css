@@ -1,5 +1,6 @@
 /*
- * Boards > Boards: quiet rounded columns on the page background, with flat bordered cards.
+ * Boards > Boards: the team name with a tile in the Boards hue, rounded lanes, and cards that
+ * start with a wash and an icon tile in their work item type colour, as the work item view does.
  * Teams colour cards, swimlanes and tags with inline styles. Those colours carry meaning, so
  * the rules that set fills and text colours skip anything that has one.
  */
@@ -9,9 +10,85 @@ html[data-bado-page="boards-board"] {
     background-color: var(--bado-bg);
   }
 
+  --bado-wit-wash: 0.08;
+
+  /* The team name, with the board icon in a tile of the Boards hue. */
+  .wit-kanban-board-header-row {
+    .bolt-header-title {
+      font-size: 20px;
+    }
+
+    .bolt-header-title,
+    .bolt-dropdown-expandable-button-label {
+      font-weight: 600;
+    }
+
+    .ms-Icon--BacklogBoard {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: var(--bado-radius-card);
+      background-color: color-mix(in srgb, var(--bado-nav-boards) 16%, transparent);
+      color: var(--bado-nav-boards);
+      font-size: 16px;
+      vertical-align: middle;
+    }
+  }
+
+  /* Board and Analytics: rounded highlights, as in the left navigation. */
+  .boards-tabs-header .bolt-tabbar {
+    .bolt-tabs {
+      gap: 4px;
+    }
+
+    .bolt-tab {
+      height: 30px;
+      min-height: 30px;
+      align-self: center;
+      margin: 0;
+      padding: 0 10px;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--bado-radius-card);
+
+      &:hover {
+        background-color: var(--bado-hover);
+      }
+
+      &.selected {
+        background-color: color-mix(in srgb, var(--bado-nav-boards) 15%, transparent);
+        color: var(--bado-text);
+
+        .bolt-tab-text {
+          font-weight: 600;
+        }
+      }
+
+      /* The fill replaces the underline. */
+      &.selected::after,
+      &.selected .bolt-tab-inner-container::after {
+        display: none;
+      }
+
+      .bolt-tab-inner-container {
+        padding: 0;
+        border: 0;
+      }
+    }
+  }
+
+  .vss-FilterBar {
+    border-color: transparent;
+    border-radius: var(--bado-radius-card);
+    background-color: var(--bado-bg-subtle);
+  }
+
   .board-wrapper .kanban-board {
     .kanban-board-column-header {
-      font-size: 14px;
+      padding-top: 12px;
+      padding-bottom: 2px;
+      font-size: 13px;
       font-weight: 600;
     }
 
@@ -19,7 +96,7 @@ html[data-bado-page="boards-board"] {
     .kanban-board-column-header span:has(> .board-column-item-count) {
       align-self: center;
       padding: 0 8px;
-      border-radius: var(--bado-radius-control);
+      border-radius: 10px;
       background-color: var(--bado-hover);
       font-weight: 500;
       line-height: 20px;
@@ -30,6 +107,10 @@ html[data-bado-page="boards-board"] {
         font-size: 12px;
       }
 
+      &:has(> .over-limit) {
+        background-color: color-mix(in srgb, var(--bado-danger) 8%, transparent);
+      }
+
       span:not(.board-column-item-count) {
         color: var(--bado-text-muted);
       }
@@ -37,7 +118,7 @@ html[data-bado-page="boards-board"] {
 
     .kanban-board-column {
       border-top: 0;
-      border-radius: var(--bado-radius-card);
+      border-radius: var(--bado-radius-dialog);
       background-color: var(--bado-bg-subtle);
 
       @media (prefers-reduced-motion: no-preference) {
@@ -59,22 +140,22 @@ html[data-bado-page="boards-board"] {
 
     .kanban-board-column.split-left {
       border-right: 1px solid var(--bado-line);
-      border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+      border-radius: var(--bado-radius-dialog) 0 0 var(--bado-radius-dialog);
     }
 
     .kanban-board-column.split-right {
-      border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+      border-radius: 0 var(--bado-radius-dialog) var(--bado-radius-dialog) 0;
     }
 
     .kanban-board-row-container .kanban-board-row .kanban-board-row-header {
-      border-radius: var(--bado-radius-card);
       font-weight: 600;
     }
 
     .kanban-board-row-container
       .kanban-board-row
       .kanban-board-row-header:not([style*="background"]) {
-      background-color: var(--bado-hover);
+      border-bottom: 1px solid var(--bado-line);
+      background-color: transparent;
       color: var(--bado-text);
     }
 
@@ -86,23 +167,43 @@ html[data-bado-page="boards-board"] {
   }
 
   .wit-card {
-    border-radius: var(--bado-radius-card);
+    border-radius: var(--bado-radius-dialog);
     box-shadow: none;
 
+    /* The type colour Azure DevOps puts on the bar, which a team's card colour keeps as is. */
     .card-flag {
-      width: 3px;
-      /* Follows the card's corner: a radius on so narrow a mark would be scaled down. */
+      width: 4px;
       border-radius: 0;
-      clip-path: inset(0 -8px 0 0 round var(--bado-radius-card));
+      clip-path: inset(0 -8px 0 0 round var(--bado-radius-dialog));
     }
 
     .card-content {
-      border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+      border-radius: 0 var(--bado-radius-dialog) var(--bado-radius-dialog) 0;
+    }
+
+    /* The type icon in a tile and the number; the title on its own line below. */
+    .card-content > span [role="img"] {
+      display: inline-grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: var(--bado-radius-card);
+      background-color: color-mix(in srgb, currentcolor 18%, transparent);
+      vertical-align: middle;
+
+      .work-item-type-icon {
+        margin: 0;
+      }
+    }
+
+    .card-content > span a.title {
+      display: block;
+      margin: 6px 0 0;
     }
 
     .title-text {
       font-size: 14px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     /* Not the titles that a team's card styling rule makes bold. */
@@ -112,8 +213,28 @@ html[data-bado-page="boards-board"] {
 
     /* The work item number. */
     .font-weight-semibold.selectable-text {
-      font-weight: 400;
+      font-size: 12px;
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    .fields {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--bado-line);
+      font-size: 12px;
+    }
+
+    .fields .field-container .label {
+      width: 84px;
+      flex: none;
+    }
+
+    /* Lets a long parent title still end in an ellipsis. */
+    .fields .field-container .value,
+    .fields .field-container .value > a {
+      min-width: 0;
     }
 
     /* The tab at the bottom that shows more fields. */
@@ -145,6 +266,30 @@ html[data-bado-page="boards-board"] {
   .wit-card:not([style*="background"]) {
     background-color: var(--bado-bg-raised);
 
+    /* The bar becomes a wash behind the top of the card, below its content. */
+    .card-flag {
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      width: auto;
+      height: 42px;
+      border-radius: var(--bado-radius-dialog) var(--bado-radius-dialog) 0 0;
+      clip-path: none;
+      opacity: var(--bado-wit-wash);
+    }
+
+    /* No colour here: Azure DevOps marks the focused card with the border colour. */
+    .card-content {
+      border-left-width: 1px;
+      border-left-style: solid;
+      border-radius: var(--bado-radius-dialog);
+    }
+
+    /* The type colours are too pale or too dark on their own tint. */
+    .card-content > span [role="img"] .work-item-type-icon {
+      filter: brightness(0.65);
+    }
+
     .font-weight-semibold.selectable-text,
     .annotation {
       color: var(--bado-text-muted);
@@ -171,6 +316,33 @@ html[data-bado-page="boards-board"] {
     .tags-list .bolt-pill:not([style]) {
       background-color: var(--bado-selected);
       color: var(--bado-text);
+    }
+  }
+
+  /* Dark: a stronger wash, and the icon lighter than its type colour instead of darker. */
+  &:where([data-bado-theme="dark"]) {
+    --bado-wit-wash: 0.14;
+
+    .wit-card:not([style*="background"]) .card-content > span [role="img"] .work-item-type-icon {
+      filter: brightness(1.5);
+    }
+  }
+
+  @media (forced-colors: active) {
+    /* Backgrounds are dropped: keep the type bar, and give the current tab an edge. */
+    .wit-card:not([style*="background"]) .card-flag,
+    .wit-card .card-flag {
+      position: static;
+      width: 4px;
+      height: auto;
+      border-radius: 0;
+      opacity: 1;
+      forced-color-adjust: none;
+    }
+
+    .boards-tabs-header .bolt-tabbar .bolt-tab.selected {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
     }
   }
 }
