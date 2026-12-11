@@ -14,19 +14,63 @@ html[data-bado] {
     }
   }
 
+  /*
+   * Left navigation. Each section has its own hue and line icon, found by the id of its link.
+   * A section we do not know, from another extension, keeps its image and the accent colour.
+   */
   .project-navigation {
     border-right: 1px solid var(--bado-line);
+
+    .hub-group-container:has([id$="ms-vss-web-home-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-overview);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
+
+    .hub-group-container:has([id$="ms-vss-work-web-work-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-boards);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M8 7v9M12 7v5M16 7v7'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
+
+    .hub-group-container:has([id$="ms-vss-code-web-code-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-repos);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='2.5'/%3E%3Ccircle cx='6' cy='18' r='2.5'/%3E%3Ccircle cx='18' cy='8' r='2.5'/%3E%3Cpath d='M6 8.5v7M18 10.5c0 5-7 3-10 6'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
+
+    .hub-group-container:has([id$="ms-vss-build-web-build-release-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-pipelines);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-4 12.9 12.9 0 0 1 11-6c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
+
+    .hub-group-container:has([id$="ms-vss-test-web-test-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-test);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8 15h8'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
+
+    .hub-group-container:has([id$="ms-azure-artifacts-hub-group-link"]) {
+      --bado-nav-hue: var(--bado-nav-artifacts);
+      --bado-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8l-9-5-9 5 9 5zM3 8v8l9 5 9-5V8M12 13v8'/%3E%3C/svg%3E");
+      --bado-nav-image: 0;
+    }
 
     .navigation-link {
       min-height: 32px;
       height: 32px;
       margin: 2px 8px;
       border-radius: var(--bado-radius-card);
-      color: var(--bado-text-muted);
+      color: var(--bado-text);
 
       @media (prefers-reduced-motion: no-preference) {
         transition: background-color 120ms;
       }
+    }
+
+    .navigation-link:hover {
+      background: var(--bado-hover);
     }
 
     /* Icons keep their column, so the collapsed rail stays aligned. */
@@ -34,38 +78,31 @@ html[data-bado] {
       width: 31px;
       min-width: 31px;
       height: 32px;
+      padding: 0;
     }
 
     .navigation-link .navigation-icon img {
       width: 18px;
       height: 18px;
+      opacity: var(--bado-nav-image, 1);
     }
 
     .navigation-text {
       font-weight: 500;
     }
 
-    .hub-group .navigation-text,
-    .hub.displayed,
-    .navigation-link:hover {
-      color: var(--bado-text);
-    }
-
-    /* The 3px bars beside the open group and page; the filled row is enough.
-       The collapsed rail has no rows, so it keeps them. */
-    &.expanded .hub-group-container::before,
-    &.expanded .hub.displayed::before {
-      display: none;
-    }
-
     .project-item {
       gap: 8px;
-      /* Lines the project icon up with the link icons below. */
-      padding-left: 15px;
+      /* Lines the project picture up with the tiles below. */
+      padding-left: 11px;
 
       .navigation-icon {
         width: 24px;
         min-width: 24px;
+      }
+
+      .vss-Persona-content {
+        border-radius: var(--bado-radius-card);
       }
     }
 
@@ -73,8 +110,193 @@ html[data-bado] {
       font-weight: 600;
     }
 
+    /* The tinted tile and the icon drawn over it. Only image icons: a font glyph from another
+       extension uses these pseudo-elements itself. */
+    .hub-group .navigation-icon:has(> img) {
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+      }
+
+      &::before {
+        width: 24px;
+        height: 24px;
+        border-radius: var(--bado-radius-card);
+        background: color-mix(in srgb, var(--bado-nav-hue, transparent) 15%, transparent);
+      }
+
+      &::after {
+        width: 16px;
+        height: 16px;
+        background: var(--bado-nav-hue, transparent);
+        mask:
+          var(--bado-nav-icon, linear-gradient(transparent, transparent)) center / contain no-repeat;
+      }
+    }
+
+    .hub-group .navigation-text {
+      padding-left: 6px;
+    }
+
+    /* The section you are in: a solid tile. */
+    .hub-group.displayed {
+      .navigation-icon::before {
+        background: var(--bado-nav-hue, transparent);
+      }
+
+      .navigation-icon::after {
+        background: var(--bado-bg-subtle);
+      }
+
+      .navigation-text {
+        font-weight: 600;
+      }
+    }
+
+    /* The 3px bar beside the open section; the solid tile says it. Unknown ones keep it. */
+    .hub-group-container::before {
+      opacity: var(--bado-nav-image, 1);
+    }
+
+    .hub.displayed {
+      background: color-mix(in srgb, var(--bado-nav-hue, var(--bado-accent)) 16%, transparent);
+
+      .navigation-text {
+        font-weight: 600;
+      }
+
+      &::before {
+        top: 7px;
+        bottom: 7px;
+        width: 2px;
+        border-radius: 2px;
+        background: var(--bado-nav-hue, var(--bado-accent));
+      }
+    }
+
+    .collapsible-section .stand-alone {
+      color: var(--bado-text-muted);
+    }
+
     .separator {
       background: var(--bado-line);
+    }
+
+    /* Subpages hang from a guide line under their section's tile. */
+    &.expanded .hub-group-container > div:has(> .hub) {
+      /* 23px puts the line under the centre of the tile. */
+      margin: 2px 0 6px 23px;
+      border-left: 2px solid
+        color-mix(in srgb, var(--bado-nav-hue, var(--bado-accent)) 28%, transparent);
+
+      .hub {
+        height: 30px;
+        min-height: 30px;
+        margin-left: 8px;
+        padding-left: 10px;
+
+        .navigation-icon,
+        > .fluent-icons-enabled {
+          display: none;
+        }
+      }
+
+      .hub:not(.displayed) .navigation-text {
+        color: color-mix(in srgb, var(--bado-text) 84%, transparent);
+        font-weight: 400;
+      }
+
+      /* Puts the current page's bar on the guide line, outside the row. */
+      .hub.displayed {
+        overflow: visible;
+
+        &::before {
+          left: -10px;
+        }
+      }
+    }
+
+    @media (forced-colors: active) {
+      .navigation-link .navigation-icon img {
+        opacity: 1;
+      }
+
+      .hub-group .navigation-icon::before,
+      .hub-group .navigation-icon::after {
+        display: none;
+      }
+
+      /* Fills are dropped here, so the open section and page need other marks. */
+      .hub-group-container::before {
+        opacity: 1;
+      }
+
+      .hub.displayed {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+  }
+
+  /* The menu of a section's pages, shown on hover. */
+  .bolt-callout[id$="ms-vss-web-home-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-overview);
+  }
+
+  .bolt-callout[id$="ms-vss-work-web-work-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-boards);
+  }
+
+  .bolt-callout[id$="ms-vss-code-web-code-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-repos);
+  }
+
+  .bolt-callout[id$="ms-vss-build-web-build-release-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-pipelines);
+  }
+
+  .bolt-callout[id$="ms-vss-test-web-test-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-test);
+  }
+
+  .bolt-callout[id$="ms-azure-artifacts-hub-group-callout"] {
+    --bado-nav-hue: var(--bado-nav-artifacts);
+  }
+
+  .bolt-callout[id$="-hub-group-callout"] {
+    .bolt-menu-container {
+      padding: 0 4px;
+    }
+
+    .bolt-menuitem-header {
+      color: var(--bado-nav-hue, var(--bado-text-muted));
+      font-weight: 600;
+    }
+
+    a.bolt-menuitem-row {
+      background: transparent;
+
+      .bolt-menuitem-cell:first-child {
+        border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+      }
+
+      .bolt-menuitem-cell:last-child {
+        border-radius: 0 var(--bado-radius-card) var(--bado-radius-card) 0;
+      }
+
+      &:is(:hover, :focus, .focused, .expanded) .bolt-menuitem-cell {
+        background: color-mix(in srgb, var(--bado-nav-hue, var(--bado-accent)) 16%, transparent);
+      }
+    }
+
+    .bolt-menuitem-cell-icon .fabric-icon {
+      color: var(--bado-nav-hue, inherit);
     }
   }
 }
