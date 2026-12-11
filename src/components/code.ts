@@ -1,8 +1,9 @@
 /**
  * Colours code. Diffs get syntax colours through the CSS Custom Highlight API, which paints
  * ranges of text without adding or changing any Azure DevOps node. The file view's editor
- * already has colours, so those are only swapped for ours.
+ * already has colours, so those are only swapped for ours. Its page watcher also marks comments.
  */
+import { markAgentRequests } from "./agent-request.ts";
 import { editorColours } from "./editor-colours.ts";
 import { type Kind, kinds, type Open, supports, tokenize } from "./highlight.ts";
 
@@ -176,6 +177,7 @@ export function watchCode(): void {
     queued = false;
     paintDiffs();
     paintEditor();
+    markAgentRequests();
   };
   new MutationObserver((records) => {
     for (const { target } of records) {
