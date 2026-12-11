@@ -1,0 +1,15 @@
+/* Repos > Tags: tag names as reference chips, descriptions quiet. */
+html[data-bado-page="repos-tags"] {
+  .bolt-page > .bolt-header {
+    padding-top: 32px;
+  }
+
+  .bolt-card .bolt-table-cell-content {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .bolt-card .secondary-text {
+    font-size: 12px;
+  }
+}
