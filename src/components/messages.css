@@ -1,0 +1,11 @@
+/* Message bars keep their severity colour; only the shape changes. */
+html[data-bado] {
+  .bolt-messagebar {
+    overflow: hidden;
+    border-radius: var(--bado-radius-card);
+  }
+
+  .bolt-messagecard.bolt-card {
+    border-radius: var(--bado-radius-card);
+  }
+}
