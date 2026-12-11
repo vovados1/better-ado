@@ -31,3 +31,20 @@ test("literal colours belong in tokens.css", () => {
   assert.deepEqual(problemsIn("core/tokens.css", css), []);
   assert.equal(problemsIn("core/other.css", css).length, 1);
 });
+
+test("the work item page may also style its form wherever it opens", () => {
+  const form = "html[data-bado] .work-item-form-page { margin: 0 }";
+  assert.deepEqual(problemsIn("pages/boards-work-item/page.css", form), []);
+  assert.equal(problemsIn("pages/other/page.css", form).length, 1);
+  for (const selector of [
+    "html[data-bado] .bolt-button",
+    "html[data-bado] .work-item-form-pages",
+    "html[data-bado] .work-item-form-page ~ .bolt-button",
+    "html[data-bado] .work-item-form-page + .bolt-button",
+  ]) {
+    assert.equal(
+      problemsIn("pages/boards-work-item/page.css", `${selector} { margin: 0 }`).length,
+      1,
+    );
+  }
+});

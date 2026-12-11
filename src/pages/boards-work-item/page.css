@@ -1,0 +1,105 @@
+/*
+ * The work item form, as a full page and as the dialog over boards, backlogs and queries: a
+ * large title, quiet fields, flat bordered comments. Everything is scoped to the form's own root.
+ */
+html[data-bado] .work-item-form-page {
+  /* The work item type colour, as a mark. */
+  .work-item-form-header-type-deco {
+    border-left-width: 4px;
+  }
+
+  /* The type and id line above the title. */
+  .work-item-form-header > .body-s a.bolt-link {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* The id is bare text beside the title field. */
+  .work-item-form-header > .body-xl {
+    color: var(--bado-text-muted);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-item-title-textfield .bolt-textfield-input {
+    color: var(--bado-text);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* State, area and iteration: no band behind them, a hairline below. */
+  .work-item-form-subheader {
+    border-bottom: 1px solid var(--bado-line);
+    background-color: var(--bado-bg);
+  }
+
+  /* Details, history, links, attachments: the same tabs as everywhere else, without boxes. */
+  .wif-tabbar.bolt-tabbar {
+    background-color: transparent;
+  }
+
+  .wif-tabbar.bolt-tabbar .bolt-tab {
+    border-color: transparent;
+  }
+
+  .work-item-form-collapsible-section .work-item-form-collapsible-header {
+    border-bottom-color: var(--bado-line);
+  }
+
+  /* The header folds its section, so it still answers the pointer, without turning blue. */
+  .work-item-form-collapsible-section .work-item-form-collapsible-header:hover {
+    border-bottom-color: var(--bado-text-muted);
+    color: var(--bado-text);
+  }
+
+  .work-item-form-collapsible-section .work-item-form-collapsible-header:hover .bolt-icon-button {
+    color: var(--bado-text-muted);
+  }
+
+  .markdown-discussion-comment {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-card);
+    background-color: var(--bado-bg);
+  }
+
+  /* Not while highlighted: Azure DevOps marks a linked comment with a shadow. */
+  .markdown-discussion-comment:not(.highlighted) {
+    box-shadow: none;
+  }
+
+  .comment-header .user-display-name {
+    font-weight: 600;
+  }
+
+  .comment-header .comment-timestamp {
+    color: var(--bado-text-muted);
+    font-size: 12px;
+  }
+
+  .comment-header .comment-timestamp:not(:hover) {
+    text-decoration: none;
+  }
+
+  /* The state boxes in the history tab's graph. */
+  .work-item-form-history-state-graph .state-node {
+    border-radius: var(--bado-radius-control);
+  }
+
+  .links-control-zero-state {
+    border: 1px solid var(--bado-line);
+    border-radius: var(--bado-radius-card);
+    background-color: var(--bado-bg-subtle);
+  }
+
+  .compact-links-list .removable-item-container {
+    border-radius: var(--bado-radius-control);
+  }
+
+  .compact-links-list .removable-item-container:is(:hover, :focus-within) {
+    background-color: var(--bado-hover);
+  }
+}
