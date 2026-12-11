@@ -1,0 +1,94 @@
+/* Repos > Files: a quiet tree, a boxed listing and a readable README, as on GitHub. */
+html[data-bado-page="repos-files"] {
+  .vss-Splitter--pane-fixed {
+    background-color: var(--bado-bg-subtle);
+    border-right: 1px solid var(--bado-line);
+  }
+
+  .vss-Splitter--pane-fixed .bolt-page-grey,
+  .vss-Splitter--pane-fixed table {
+    background-color: transparent;
+  }
+
+  .repos-file-explorer-header-repo-link {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .repos-file-explorer-tree .bolt-table-row {
+    font-size: 13px;
+  }
+
+  .repos-files-header-path-row {
+    padding-top: 16px;
+  }
+
+  .repos-files-header .bolt-header-title {
+    font-size: 20px;
+  }
+
+  /* Branch picker: a bordered button, the control used most here. */
+  .version-dropdown > .bolt-button {
+    border-color: var(--bado-line);
+    font-weight: 600;
+  }
+
+  .repos-folder-icon.ms-Icon--FabricFolderFill {
+    color: var(--bado-accent);
+  }
+
+  .repos-folder-list-commitId {
+    margin-right: 8px;
+  }
+
+  .repos-folder-list-comment,
+  .repos-files-hub-page time {
+    color: var(--bado-text-muted);
+  }
+
+  .repos-folder-list-readme-card .bolt-card-content {
+    padding: 32px 40px;
+  }
+
+  .markdown-content {
+    max-width: 80ch;
+    font-size: 14px;
+    line-height: 1.6;
+
+    h1,
+    h2 {
+      margin: 24px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--bado-line);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+
+    h2 {
+      font-size: 20px;
+    }
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    code {
+      border-radius: var(--bado-radius-card);
+      background-color: var(--bado-hover);
+      font-family: var(--bado-font-code);
+    }
+
+    pre {
+      border-radius: var(--bado-radius-card);
+      background-color: var(--bado-bg-subtle);
+    }
+
+    pre code {
+      background-color: transparent;
+    }
+  }
+}
