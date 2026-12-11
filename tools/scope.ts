@@ -2,6 +2,12 @@
 
 const colourLiteral = /#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch)\(\s*[\d.]/i;
 
+/**
+ * Views that Azure DevOps also opens on top of other pages, where <html> names the page underneath.
+ * Their page folder may scope rules to the view's own root class as well.
+ */
+const viewRoots: Record<string, string> = { "boards-work-item": ".work-item-form-page" };
+
 /** Returns every style rule's selector list, looking inside @media and @supports. */
 export function selectorsIn(css: string): string[] {
   const selectors: string[] = [];
@@ -54,8 +60,11 @@ export function problemsIn(file: string, css: string): string[] {
     const literal = css.replace(/\/\*[\s\S]*?\*\//g, "").match(colourLiteral);
     if (literal) problems.push(`${file}: literal colour "${literal[0]}"; use a --bado-* token`);
   }
+  const root = layer === "pages" && name ? viewRoots[name] : undefined;
+  const inRoot = (selector: string) =>
+    root !== undefined && `${selector} `.startsWith(`html[data-bado] ${root} `);
   for (const selector of selectorsIn(css)) {
-    if (!selector.startsWith(prefix)) {
+    if (!selector.startsWith(prefix) && !inRoot(selector)) {
       problems.push(
         `${file}: "${selector}" must start with ${prefix}${layer === "pages" ? "" : "…]"}`,
       );
