@@ -1,0 +1,15 @@
+/* Review comments. agent-request.ts marks the ones addressed to an agent. */
+html[data-bado] {
+  .repos-discussion-comment[data-bado-agent]::before {
+    content: "Agent";
+    align-self: flex-start;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    border-radius: 120px;
+    background-color: var(--bado-code-hunk);
+    color: var(--bado-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+}
