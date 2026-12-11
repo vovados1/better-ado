@@ -1,7 +1,7 @@
 /*
  * Boards > Boards: quiet rounded columns on the page background, with flat bordered cards.
  * Teams colour cards, swimlanes and tags with inline styles. Those colours carry meaning, so
- * the rules that set colours skip anything that has one.
+ * the rules that set fills and text colours skip anything that has one.
  */
 html[data-bado-page="boards-board"] {
   .bolt-page.bolt-page-grey,
@@ -19,7 +19,7 @@ html[data-bado-page="boards-board"] {
     .kanban-board-column-header span:has(> .board-column-item-count) {
       align-self: center;
       padding: 0 8px;
-      border-radius: var(--bado-radius-dialog);
+      border-radius: var(--bado-radius-control);
       background-color: var(--bado-hover);
       font-weight: 500;
       line-height: 20px;
@@ -91,7 +91,9 @@ html[data-bado-page="boards-board"] {
 
     .card-flag {
       width: 3px;
-      border-radius: var(--bado-radius-card) 0 0 var(--bado-radius-card);
+      /* Follows the card's corner: a radius on so narrow a mark would be scaled down. */
+      border-radius: 0;
+      clip-path: inset(0 -8px 0 0 round var(--bado-radius-card));
     }
 
     .card-content {
@@ -100,8 +102,12 @@ html[data-bado-page="boards-board"] {
 
     .title-text {
       font-size: 14px;
-      font-weight: 500;
       line-height: 1.3;
+    }
+
+    /* Not the titles that a team's card styling rule makes bold. */
+    .title-text:not(.font-weight-heavy) {
+      font-weight: 500;
     }
 
     /* The work item number. */
@@ -110,17 +116,8 @@ html[data-bado-page="boards-board"] {
       font-variant-numeric: tabular-nums;
     }
 
-    .fields a.bolt-link {
-      text-decoration: none;
-    }
-
-    .fields a.bolt-link:hover {
-      text-decoration: underline;
-    }
-
     /* The tab at the bottom that shows more fields. */
     .card-expand-button-container {
-      border-color: var(--bado-line);
       border-radius: var(--bado-radius-control) var(--bado-radius-control) 0 0;
     }
 
@@ -158,7 +155,13 @@ html[data-bado-page="boards-board"] {
     }
 
     .card-expand-button-container {
+      border-color: var(--bado-line);
       color: var(--bado-text-muted);
+    }
+
+    /* On filled cards the underline is all that tells a link from a value, so it stays there. */
+    .fields a.bolt-link:not(:hover) {
+      text-decoration: none;
     }
 
     .editable-field.not-editing:hover:not(:focus-visible) {
