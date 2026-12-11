@@ -1,0 +1,26 @@
+/* Repos > Commits and one commit. */
+html[data-bado-page="repos-commits"] {
+  .repos-commits-hub-version-dropdown {
+    padding-top: 16px;
+  }
+
+  .repos-commits-hub-version-dropdown .version-dropdown > .bolt-button {
+    border-color: var(--bado-line);
+    font-weight: 600;
+  }
+
+  .repos-commits-table .commit-title {
+    font-size: 14px;
+  }
+
+  /* A chip that adds no height: the graph is drawn for Azure DevOps' own row height. */
+  .repos-commits-table .monospaced-xs {
+    padding: 0 6px;
+    border-radius: var(--bado-radius-control);
+    background-color: var(--bado-hover);
+  }
+
+  .repos-commits-table time {
+    color: var(--bado-text-muted);
+  }
+}
