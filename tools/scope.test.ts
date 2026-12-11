@@ -39,6 +39,8 @@ test("the work item page may also style its form wherever it opens", () => {
   for (const selector of [
     "html[data-bado] .bolt-button",
     "html[data-bado] .work-item-form-pages",
+    "html[data-bado] .work-item-form-page ~ .bolt-button",
+    "html[data-bado] .work-item-form-page + .bolt-button",
   ]) {
     assert.equal(
       problemsIn("pages/boards-work-item/page.css", `${selector} { margin: 0 }`).length,
