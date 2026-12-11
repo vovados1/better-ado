@@ -1,0 +1,61 @@
+/** Style rules that keep parallel page work from colliding. */
+
+const colourLiteral = /#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch)\(\s*[\d.]/i;
+
+/** Returns every style rule's selector list, looking inside @media and @supports. */
+export function selectorsIn(css: string): string[] {
+  const selectors: string[] = [];
+  const stack: ("group" | "skip" | "rule")[] = [];
+  let buffer = "";
+  for (const char of css.replace(/\/\*[\s\S]*?\*\//g, "")) {
+    if (char === "{") {
+      const head = buffer.trim();
+      const inside = stack.some((kind) => kind !== "group");
+      if (/^@(media|supports|layer|container)\b/.test(head)) stack.push("group");
+      else if (head.startsWith("@") || inside) stack.push("skip");
+      else {
+        selectors.push(...splitList(head));
+        stack.push("rule");
+      }
+      buffer = "";
+    } else if (char === "}") {
+      stack.pop();
+      buffer = "";
+    } else if (char === ";") buffer = "";
+    else buffer += char;
+  }
+  return selectors;
+}
+
+/** Splits on commas that are not inside () or []. */
+function splitList(list: string): string[] {
+  const parts: string[] = [""];
+  let depth = 0;
+  for (const char of list) {
+    if (char === "(" || char === "[") depth++;
+    if (char === ")" || char === "]") depth--;
+    if (char === "," && depth === 0) parts.push("");
+    else parts[parts.length - 1] += char;
+  }
+  return parts.map((part) => part.trim()).filter(Boolean);
+}
+
+/** `file` is relative to src/, e.g. "pages/repos-files/page.css". */
+export function problemsIn(file: string, css: string): string[] {
+  const problems: string[] = [];
+  const [layer, name] = file.split("/");
+  const prefix = layer === "pages" ? `html[data-bado-page="${name}"]` : "html[data-bado";
+
+  if (file !== "core/tokens.css") {
+    const literal = css.replace(/\/\*[\s\S]*?\*\//g, "").match(colourLiteral);
+    if (literal) problems.push(`${file}: literal colour "${literal[0]}"; use a --bado-* token`);
+  }
+  for (const selector of selectorsIn(css)) {
+    if (!selector.startsWith(prefix)) {
+      problems.push(
+        `${file}: "${selector}" must start with ${prefix}${layer === "pages" ? "" : "…]"}`,
+      );
+    }
+  }
+  return problems;
+}

@@ -1,0 +1,34 @@
+/* The only file with literal colours. Values: .claude/skills/ado-design/SKILL.md */
+html[data-bado] {
+  --bado-bg: #ffffff;
+  --bado-bg-subtle: #f7f7f5;
+  --bado-bg-raised: #ffffff;
+  --bado-hover: rgb(55 53 47 / 0.06);
+  --bado-selected: rgb(55 53 47 / 0.09);
+  --bado-line: rgb(55 53 47 / 0.09);
+  --bado-text: #37352f;
+  --bado-text-muted: rgb(55 53 47 / 0.7);
+  --bado-accent: #1a6fc4;
+  --bado-danger: #c4372f;
+  --bado-shadow: 0 0 0 1px var(--bado-line), 0 4px 12px rgb(15 15 15 / 0.1);
+
+  --bado-font:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --bado-font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bado-radius-control: 4px;
+  --bado-radius-card: 6px;
+  --bado-radius-dialog: 10px;
+}
+
+html[data-bado][data-bado-theme="dark"] {
+  --bado-bg: #191919;
+  --bado-bg-subtle: #202020;
+  --bado-bg-raised: #252525;
+  --bado-hover: rgb(255 255 255 / 0.055);
+  --bado-selected: rgb(255 255 255 / 0.09);
+  --bado-line: rgb(255 255 255 / 0.09);
+  --bado-text: rgb(255 255 255 / 0.81);
+  --bado-text-muted: rgb(255 255 255 / 0.55);
+  --bado-accent: #529cca;
+  --bado-danger: #ff7369;
+}

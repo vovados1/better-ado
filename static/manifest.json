@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "better-ado",
+  "version": "0.1.0",
+  "description": "A calmer, cleaner look for Azure DevOps.",
+  "content_scripts": [
+    {
+      "matches": ["https://dev.azure.com/*", "https://*.visualstudio.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

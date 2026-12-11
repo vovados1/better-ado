@@ -63,9 +63,11 @@ do not poll. Support both `dev.azure.com/{org}/{project}/...` and
 
 ## Verifying
 
-`npm run shot -- <page>` connects to the signed-in development browser, opens your own tab,
-injects your build and saves screenshots under `captures/`. It does not install the
-extension, so parallel tasks do not collide.
+`npm run shot` and `npm run inspect` connect to the signed-in development browser, open their
+own tab and inject your build from `dist/` (run `npm run build` first). They do not install the
+extension, so parallel tasks do not collide. Page names are looked up in `captures/urls.json`,
+for example `{"project-summary": "https://dev.azure.com/..."}`. Ask the user for the URLs, or
+copy that file from the main checkout; a new workspace does not have it.
 
 Check each state the page has: loaded, empty, hover, selected, open menu, dialog, narrow
 window, light and dark. Compare with the unstyled page to make sure nothing disappeared.

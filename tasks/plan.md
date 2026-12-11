@@ -1,6 +1,6 @@
 # Plan: Repos and Boards
 
-Status: proposed, awaiting approval.
+Status: wave 0 in progress; the project summary page is done on `main` as the example for wave 2.
 
 ## Waves
 
@@ -10,7 +10,7 @@ Each wave merges before the next starts. One row is one agent, one workspace, on
 
 Build to `dist/`, manifest, router, theme detection, `tokens.css` with the theme variable
 mapping, `npm run check` including the selector scoping rule, router tests, and
-`npm run shot`. Seed the demo organisation if one is used.
+`npm run shot`.
 
 Done when: the extension loads unpacked, theme variables are visibly overridden in light and
 dark, and a trivial page folder is picked up without editing shared files.
@@ -53,12 +53,10 @@ differences between pages, and check the installed extension rather than injecte
 > `ado-theming` skills. Own only the folders listed for your task. Open one PR per page, with
 > a note of what you verified and what you could not.
 
-## Open decisions
+## Decisions
 
-1. **Where agents look at pages.** Recommended: a free personal Azure DevOps organisation
-   with made-up data. Agents can work unattended and nothing from work can leak into this
-   public repository. Check the work organisation yourself before releases.
-2. **Browser.** Development uses Chromium with a dedicated profile that you sign in to once.
-   Its debugging port gives local processes that session, which is another reason for a demo
-   organisation.
-3. **Themes.** Assumed: light and dark, following the Azure DevOps setting.
+1. Agents look at pages in the real organisation, read only. Nothing from it enters the
+   repository, PRs or issues.
+2. Development uses Brave with its own profile, signed in once. Its debugging port gives local
+   processes that session.
+3. Light and dark themes, following the Azure DevOps setting.

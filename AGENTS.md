@@ -21,15 +21,13 @@ Where `better-ui` and `ado-design` disagree, `ado-design` wins.
 
 ## Layout
 
-The foundation task (task 0 in `tasks/plan.md`) creates this. Until it merges, none of the
-paths or commands below exist.
-
 ```
 src/core/          tokens, page router, entry point          shared
 src/shell/         top bar, left nav, page header            shared
 src/components/    buttons, tables, tabs, menus, panels      shared
 src/pages/<name>/  one folder per page: page.ts + page.css   owned by one task
-tools/             capture, preview and screenshot scripts   shared
+tools/             build, checks, browser scripts          shared
+captures/          screenshots and local URLs (gitignored)
 ```
 
 The build discovers `src/pages/*` by itself. Adding a page never edits a shared file.
@@ -39,13 +37,16 @@ The build discovers `src/pages/*` by itself. Adding a page never edits a shared 
 - `npm ci` installs dependencies.
 - `npm run build` writes the unpacked extension to `dist/`.
 - `npm run check` runs lint, style rules, typecheck, tests and build. It must pass before every PR.
-- `npm run shot -- <page>` screenshots a page with your build injected (see `ado-theming`).
+- `npm run browser` opens the development browser (Brave, its own profile). The user signs in.
+- `npm run shot -- <name|url>` screenshots a page with your build injected; `--plain` without.
+- `npm run inspect -- <name|url> '<expression>'` reads the live DOM. See `ado-theming`.
 
 ## Rules
 
 - **This repository is public.** Never commit or paste anything from a real organisation:
   no HTML captures, screenshots, org, project, repo or people names, work item text or URLs.
-  Captures go in `captures/`, which is gitignored. Use only demo-organisation data in PRs.
+  Captures go in `captures/`, which is gitignored. Screenshots stay on this machine: never
+  attach them to a PR or an issue.
 - Treat the signed-in browser as read-only. Do not create, edit, complete, delete or comment
   on anything in Azure DevOps. Open menus and dialogs, then dismiss them.
 - No network requests, analytics or remote code. Permissions are limited to
