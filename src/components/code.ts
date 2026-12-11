@@ -64,6 +64,9 @@ function fileOf(row: Element): string | null {
   const card = row.closest(".repos-summary-header");
   const path = card?.querySelector(".bolt-card-expand-button")?.getAttribute("aria-label");
   if (path) return path;
+  // A snippet above a comment thread names its file in its own header.
+  const snippet = row.closest(".comment-file-header")?.querySelector(".comment-file-header-link");
+  if (snippet) return snippet.textContent;
   const id = row.querySelector('[id*="diff-widget-"]')?.id;
   return id?.match(/diff-widget-(.+)-\d+$/)?.[1] ?? null;
 }
