@@ -54,6 +54,10 @@ html[data-bado] .work-item-form-page {
     color: var(--bado-text);
   }
 
+  .work-item-form-collapsible-section .work-item-form-collapsible-header:hover .bolt-icon-button {
+    color: var(--bado-text-muted);
+  }
+
   .markdown-discussion-comment {
     margin: 12px 0;
     padding: 12px;

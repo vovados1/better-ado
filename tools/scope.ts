@@ -61,8 +61,13 @@ export function problemsIn(file: string, css: string): string[] {
     if (literal) problems.push(`${file}: literal colour "${literal[0]}"; use a --bado-* token`);
   }
   const root = layer === "pages" && name ? viewRoots[name] : undefined;
-  const inRoot = (selector: string) =>
-    root !== undefined && `${selector} `.startsWith(`html[data-bado] ${root} `);
+  // A sibling of the root would be outside the view.
+  const inRoot = (selector: string) => {
+    const start = `html[data-bado] ${root}`;
+    if (root === undefined || !selector.startsWith(start)) return false;
+    const after = selector.slice(start.length);
+    return after === "" || (/^\s/.test(after) && !/^\s*[+~]/.test(after));
+  };
   for (const selector of selectorsIn(css)) {
     if (!selector.startsWith(prefix) && !inRoot(selector)) {
       problems.push(
