@@ -1,0 +1,64 @@
+/* One pull request: GitHub's title, branch chips and timeline on a calm page. The diff itself
+   is styled with the other code in src/components. */
+html[data-bado-page="repos-pr"] {
+  .repos-pr-header {
+    padding-top: 24px;
+  }
+
+  .repos-pr-title,
+  .repos-pr-title input {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .pr-secondary-title-row {
+    font-size: 13px;
+  }
+
+  .pr-header-branches a.bolt-link {
+    padding: 2px 8px;
+    border-radius: var(--bado-radius-card);
+    background-color: var(--bado-code-hunk);
+    color: var(--bado-accent);
+    font-family: var(--bado-font-code);
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .pr-header-branches a.bolt-link:hover {
+    text-decoration: underline;
+  }
+
+  .repos-overview-right-pane {
+    .bolt-header-title {
+      font-size: 14px;
+    }
+
+    .repos-reviewer {
+      border-radius: var(--bado-radius-card);
+    }
+  }
+
+  .repos-pr-description-card .markdown-content {
+    max-width: 80ch;
+    line-height: 1.6;
+  }
+
+  .repos-pr-description-card .bolt-header-title,
+  .repos-pr-details-page .bolt-card-header .bolt-header-title {
+    font-size: 14px;
+  }
+
+  .repos-comment-card.bolt-card {
+    border-radius: var(--bado-radius-card);
+  }
+
+  .repos-discussion-comment {
+    line-height: 1.5;
+  }
+
+  .bolt-timeline-cell-content {
+    font-size: 13px;
+  }
+}
