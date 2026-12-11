@@ -1,10 +1,12 @@
 import pages from "virtual:pages";
+import { watchCode } from "../components/code.ts";
 import { parseRoute } from "./route.ts";
 import { findPage, watchUrl } from "./router.ts";
 import { themeOf } from "./theme.ts";
 
 function start(): void {
   const root = document.documentElement;
+  watchCode();
 
   /**
    * Reads Azure DevOps' own background colour, with our variable overrides switched off, then

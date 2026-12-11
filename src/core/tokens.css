@@ -13,6 +13,26 @@ html[data-bado] {
   --bado-danger: #c4372f;
   --bado-shadow: 0 0 0 1px var(--bado-line), 0 4px 12px rgb(15 15 15 / 0.1);
 
+  /* Code: GitHub's syntax and diff colours, on our own background. */
+  --bado-code-text: #1f2328;
+  --bado-code-gutter: #6e7781;
+  --bado-code-comment: #59636e;
+  --bado-code-string: #0a3069;
+  --bado-code-keyword: #cf222e;
+  --bado-code-number: #0550ae;
+  --bado-code-type: #953800;
+  --bado-code-function: #6639ba;
+  --bado-code-tag: #116329;
+  --bado-code-property: #0550ae;
+  --bado-code-add: #dafbe1;
+  --bado-code-add-gutter: #aceebb;
+  --bado-code-add-word: #aceebb;
+  --bado-code-del: #ffebe9;
+  --bado-code-del-gutter: #ffcecb;
+  --bado-code-del-word: #ff818266;
+  --bado-code-mark: rgb(26 111 196 / 0.14);
+  --bado-code-hunk: rgb(84 174 255 / 0.1);
+
   --bado-font:
     ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --bado-font-code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -54,6 +74,25 @@ html[data-bado][data-bado-theme="dark"] {
   --bado-text-muted: rgb(255 255 255 / 0.55);
   --bado-accent: #529cca;
   --bado-danger: #ff7369;
+
+  --bado-code-text: #e6edf3;
+  --bado-code-gutter: #7d8590;
+  --bado-code-comment: #9198a1;
+  --bado-code-string: #a5d6ff;
+  --bado-code-keyword: #ff7b72;
+  --bado-code-number: #79c0ff;
+  --bado-code-type: #ffa657;
+  --bado-code-function: #d2a8ff;
+  --bado-code-tag: #7ee787;
+  --bado-code-property: #79c0ff;
+  --bado-code-add: rgb(46 160 67 / 0.15);
+  --bado-code-add-gutter: rgb(63 185 80 / 0.28);
+  --bado-code-add-word: rgb(46 160 67 / 0.4);
+  --bado-code-del: rgb(248 81 73 / 0.13);
+  --bado-code-del-gutter: rgb(248 81 73 / 0.28);
+  --bado-code-del-word: rgb(248 81 73 / 0.4);
+  --bado-code-mark: rgb(82 156 202 / 0.2);
+  --bado-code-hunk: rgb(56 139 253 / 0.1);
 
   /* Azure DevOps' own palette, as bare RGB channels. */
   --palette-neutral-0: 25, 25, 25;
