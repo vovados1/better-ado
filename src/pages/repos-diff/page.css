@@ -1,0 +1,13 @@
+/* Branch compare: the two branches in one bar, like GitHub. Diffs are in src/components. */
+html[data-bado-page="repos-diff"] {
+  .bolt-header-title {
+    font-size: 24px;
+  }
+
+  .version-dropdown > .bolt-button {
+    border-color: var(--bado-line);
+    background-color: var(--bado-bg-subtle);
+    font-family: var(--bado-font-code);
+    font-size: 12px;
+  }
+}
