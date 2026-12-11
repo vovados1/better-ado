@@ -8,4 +8,5 @@ test("tells light and dark backgrounds apart", () => {
   assert.equal(themeOf("#fff"), "light");
   assert.equal(themeOf("#1b1a19"), "dark");
   assert.equal(themeOf(""), "light");
+  assert.equal(themeOf("rgba(0, 0, 0, 0)"), "light");
 });

@@ -43,7 +43,8 @@ since translucent values depend on what is underneath.
 - Font: `ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`.
   No web fonts.
 - Code: `ui-monospace, "SF Mono", Menlo, Consolas, monospace`. Leave syntax colours alone.
-- Sizes: 12px meta, 14px body, 16px section title, 24px page title.
+- Sizes: 12px meta, 14px body, 16px section title, 20px figures and prose headings, 24px page
+  title.
 - Weights: 400 body, 500 controls and row titles, 600 headings. Nothing bolder.
 - Line height 1.5 for prose, 1.3 for rows and controls. Tabular numbers in columns.
 - Sentence case. No uppercase headings.

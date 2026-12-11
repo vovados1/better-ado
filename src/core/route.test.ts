@@ -20,6 +20,12 @@ test("organisation pages have no project", () => {
   assert.equal(parseRoute("https://dev.azure.com/acme")?.project, null);
 });
 
+test("keeps a segment it cannot decode", () => {
+  assert.deepEqual(parseRoute("https://dev.azure.com/acme/web/%E9")?.rest, ["%E9"]);
+});
+
 test("ignores other hosts", () => {
   assert.equal(parseRoute("https://example.com/acme/project"), null);
+  assert.equal(parseRoute("https://code.visualstudio.com/docs"), null);
+  assert.equal(parseRoute("https://marketplace.visualstudio.com/items"), null);
 });

@@ -9,6 +9,7 @@ html[data-bado] {
   --bado-text: #37352f;
   --bado-text-muted: rgb(55 53 47 / 0.7);
   --bado-accent: #1a6fc4;
+  --bado-accent-fill: #1a6fc4;
   --bado-danger: #c4372f;
   --bado-shadow: 0 0 0 1px var(--bado-line), 0 4px 12px rgb(15 15 15 / 0.1);
 
@@ -18,6 +19,28 @@ html[data-bado] {
   --bado-radius-control: 4px;
   --bado-radius-card: 6px;
   --bado-radius-dialog: 10px;
+
+  /* Azure DevOps' own palette, as bare RGB channels. */
+  --palette-neutral-0: 255, 255, 255;
+  --palette-neutral-2: 249, 249, 248;
+  --palette-neutral-4: 247, 247, 245;
+  --palette-neutral-6: 242, 242, 240;
+  --palette-neutral-8: 237, 237, 235;
+  --palette-neutral-10: 227, 226, 224;
+  --palette-neutral-20: 200, 199, 196;
+  --palette-neutral-30: 150, 148, 144;
+  --palette-neutral-60: 115, 114, 110;
+  --palette-neutral-70: 90, 88, 82;
+  --palette-neutral-80: 72, 70, 64;
+  --palette-neutral-100: 55, 53, 47;
+  --palette-primary: 26, 111, 196;
+  --palette-primary-tint-10: 61, 134, 207;
+  --palette-primary-tint-20: 190, 217, 242;
+  --palette-primary-tint-30: 218, 234, 248;
+  --palette-primary-tint-40: 235, 244, 252;
+  --palette-primary-shade-10: 23, 99, 176;
+  --palette-primary-shade-20: 19, 83, 148;
+  --palette-primary-shade-30: 14, 61, 109;
 }
 
 html[data-bado][data-bado-theme="dark"] {
@@ -31,4 +54,26 @@ html[data-bado][data-bado-theme="dark"] {
   --bado-text-muted: rgb(255 255 255 / 0.55);
   --bado-accent: #529cca;
   --bado-danger: #ff7369;
+
+  /* Azure DevOps' own palette, as bare RGB channels. */
+  --palette-neutral-0: 25, 25, 25;
+  --palette-neutral-2: 32, 32, 32;
+  --palette-neutral-4: 37, 37, 37;
+  --palette-neutral-6: 42, 42, 42;
+  --palette-neutral-8: 47, 47, 47;
+  --palette-neutral-10: 56, 56, 56;
+  --palette-neutral-20: 80, 80, 80;
+  --palette-neutral-30: 115, 115, 115;
+  --palette-neutral-60: 145, 145, 145;
+  --palette-neutral-70: 170, 170, 170;
+  --palette-neutral-80: 200, 200, 200;
+  --palette-neutral-100: 255, 255, 255;
+  --palette-primary: 82, 156, 202;
+  --palette-primary-tint-10: 70, 134, 175;
+  --palette-primary-tint-20: 58, 108, 142;
+  --palette-primary-tint-30: 44, 76, 100;
+  --palette-primary-tint-40: 35, 52, 66;
+  --palette-primary-shade-10: 110, 173, 212;
+  --palette-primary-shade-20: 140, 190, 222;
+  --palette-primary-shade-30: 180, 213, 234;
 }

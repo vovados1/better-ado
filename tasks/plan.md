@@ -1,6 +1,6 @@
 # Plan: Repos and Boards
 
-Status: wave 0 in progress; the project summary page is being redone on `main` as the example for wave 2.
+Status: wave 0 and the shell are done. `project-summary` is the example page to copy.
 
 ## Waves
 
@@ -15,12 +15,13 @@ mapping, `npm run check` including the selector scoping rule, router tests, and
 Done when: the extension loads unpacked, theme variables are visibly overridden in light and
 dark, and a trivial page folder is picked up without editing shared files.
 
-### Wave 1: shared look (two agents)
+### Wave 1: shared components (one agent)
 
 | Task | Owns | Covers |
 | --- | --- | --- |
-| Shell | `src/shell/` | top bar, left nav, project and page headers, breadcrumbs |
-| Components | `src/components/` | buttons, tables, lists, tabs, pills, inputs, filters, menus, dialogs, panels |
+| Components | `src/components/` | buttons, tables, lists, tabs, pills, inputs, filters, menus, dialogs, panels, message bars |
+
+The shell (`src/shell/`: top bar and left navigation) is already done.
 
 ### Wave 2: pages (up to eight agents)
 

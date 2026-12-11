@@ -17,7 +17,7 @@ export async function urlFor(target: string): Promise<string> {
 
 export async function withTab(
   url: string,
-  options: { styled: boolean; width?: number; height?: number },
+  options: { styled: boolean; light?: boolean; width?: number; height?: number },
   use: (page: Page) => Promise<void>,
 ): Promise<void> {
   const browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => {
@@ -33,7 +33,20 @@ export async function withTab(
     await cdp.send("Page.setBypassCSP", { enabled: true });
     await page.goto(url, { waitUntil: "load" });
     await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
-    if (page.url().includes("_signin")) throw new Error("Signed out: ask the user to sign in");
+    // An expired session redirects to a Microsoft sign-in host.
+    const landed = new URL(page.url());
+    if (landed.host !== new URL(url).host || landed.pathname.includes("_signin")) {
+      throw new Error("Signed out: ask the user to sign in");
+    }
+    if (options.light) {
+      // Drops Azure DevOps' dark variables so its light fallbacks apply. An approximation that
+      // avoids changing the user's theme setting.
+      await page.evaluate(() => {
+        for (const style of document.querySelectorAll("style")) {
+          if (style.textContent?.includes("--background-color:")) style.remove();
+        }
+      });
+    }
     if (options.styled) {
       await page.addStyleTag({ path: join(root, "dist/content.css") });
       await page.evaluate(await readFile(join(root, "dist/content.js"), "utf8"));

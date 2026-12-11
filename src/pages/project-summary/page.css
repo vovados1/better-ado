@@ -1,0 +1,180 @@
+/* Overview > Summary: one centred column, flat sections, hairlines instead of cards. */
+html[data-bado-page="project-summary"] {
+  .po-page-header,
+  .overview-region {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .po-page-header {
+    padding: 32px 32px 16px;
+
+    .project-name-container {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project-image-container,
+    .project-persona,
+    .project-persona img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .proj-visibility-container {
+      border: 0;
+      background: transparent;
+      color: var(--bado-text-muted);
+      font-weight: 500;
+    }
+
+    .proj-visibility-container:hover {
+      background: var(--bado-hover);
+    }
+  }
+
+  .vss-PivotBar--bar,
+  .vss-PivotBar--bar-one-line {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .project-overview-tab {
+    background: var(--bado-bg);
+  }
+
+  .overview-region {
+    gap: 48px;
+    padding: 0 32px 48px;
+  }
+
+  .left-region,
+  .right-region {
+    padding: 0;
+  }
+
+  .project-overview-card.bolt-card {
+    margin: 0;
+    padding: 24px 0;
+    border: 0;
+    border-top: 1px solid var(--bado-line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .project-overview-card .bolt-card-content {
+    padding: 0;
+  }
+
+  .project-overview-card-container,
+  .project-members {
+    margin: 0;
+  }
+
+  .title-m {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .title-section,
+  .title-and-dropdown {
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .about-project-description {
+    color: var(--bado-text-muted);
+    line-height: 1.5;
+  }
+
+  .days-dropdown button {
+    border: 0;
+    background: transparent;
+    color: var(--bado-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .days-dropdown button:hover {
+    background: var(--bado-hover);
+  }
+
+  .metric-tile {
+    height: auto;
+    margin: 0 0 16px;
+
+    .body-l {
+      margin-bottom: 8px;
+      color: var(--bado-text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .wit-icon,
+    .code-icon {
+      background: transparent;
+      color: var(--bado-text-muted);
+    }
+
+    .title-xs {
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.3;
+    }
+
+    .count-and-text .text {
+      color: var(--bado-text-muted);
+      line-height: 1.3;
+    }
+  }
+
+  .wiki-about-readme-section {
+    .wiki-title {
+      color: var(--bado-text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .wiki-md-container {
+      padding: 8px 0 0;
+    }
+
+    .markdown-content {
+      max-width: 72ch;
+      line-height: 1.6;
+
+      h1 {
+        margin: 32px 0 8px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+      }
+
+      a {
+        text-decoration-color: var(--bado-line);
+        text-underline-offset: 3px;
+      }
+
+      h1 a {
+        color: var(--bado-text);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration-color: currentcolor;
+      }
+
+      .toc-container {
+        border: 0;
+        border-radius: var(--bado-radius-card);
+        background: var(--bado-bg-subtle);
+        padding: 12px 16px;
+      }
+    }
+  }
+}

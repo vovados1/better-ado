@@ -1,0 +1,35 @@
+/*
+ * Points Azure DevOps' theme variables at our tokens. It declares them on :root, so the
+ * attribute selector wins without !important.
+ */
+html[data-bado] {
+  --background-color: var(--bado-bg);
+  --text-primary-color: var(--bado-text);
+  --text-secondary-color: var(--bado-text-muted);
+  --communication-foreground: var(--bado-accent);
+  --communication-background: var(--bado-accent-fill);
+  --focus-border-color: var(--bado-accent);
+  --border-subtle-color: var(--bado-line);
+  --splitter-border-color: var(--bado-line);
+
+  --callout-background-color: var(--bado-bg-raised);
+  --component-grid-row-hover-color: var(--bado-hover);
+  --component-grid-selected-row-color: var(--bado-selected);
+  --component-grid-cell-bottom-border-color: var(--bado-line);
+  --component-menu-selected-item-background: var(--bado-hover);
+
+  --nav-header-background: var(--bado-bg);
+  --nav-header-item-hover-background: var(--bado-hover);
+  --nav-header-active-item-background: var(--bado-selected);
+  --nav-header-product-color: var(--bado-text);
+  --nav-vertical-background-color: var(--bado-bg-subtle);
+  --nav-vertical-item-hover-background: var(--bado-hover);
+  --nav-vertical-active-group-background: transparent;
+  --nav-vertical-active-item-background: var(--bado-selected);
+  --nav-vertical-text-secondary-color: var(--bado-text-muted);
+
+  body {
+    font-family: var(--bado-font);
+    -webkit-font-smoothing: antialiased;
+  }
+}

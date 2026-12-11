@@ -1,0 +1,80 @@
+/* Top bar and left navigation. */
+html[data-bado] {
+  .region-header {
+    box-shadow: 0 1px 0 var(--bado-line);
+
+    .brand {
+      font-weight: 600;
+    }
+
+    .expandable-search-header .search {
+      border-color: var(--bado-line);
+      border-radius: var(--bado-radius-card);
+      background: var(--bado-bg-subtle);
+    }
+  }
+
+  .project-navigation {
+    border-right: 1px solid var(--bado-line);
+
+    .navigation-link {
+      min-height: 32px;
+      height: 32px;
+      margin: 2px 8px;
+      border-radius: var(--bado-radius-card);
+      color: var(--bado-text-muted);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-color 120ms;
+      }
+    }
+
+    /* Icons keep their column, so the collapsed rail stays aligned. */
+    .navigation-icon {
+      width: 31px;
+      min-width: 31px;
+      height: 32px;
+    }
+
+    .navigation-link .navigation-icon img {
+      width: 18px;
+      height: 18px;
+    }
+
+    .navigation-text {
+      font-weight: 500;
+    }
+
+    .hub-group .navigation-text,
+    .hub.displayed,
+    .navigation-link:hover {
+      color: var(--bado-text);
+    }
+
+    /* The 3px bars beside the open group and page; the filled row is enough.
+       The collapsed rail has no rows, so it keeps them. */
+    &.expanded .hub-group-container::before,
+    &.expanded .hub.displayed::before {
+      display: none;
+    }
+
+    .project-item {
+      gap: 8px;
+      /* Lines the project icon up with the link icons below. */
+      padding-left: 15px;
+
+      .navigation-icon {
+        width: 24px;
+        min-width: 24px;
+      }
+    }
+
+    .project-item .font-weight-heavy {
+      font-weight: 600;
+    }
+
+    .separator {
+      background: var(--bado-line);
+    }
+  }
+}

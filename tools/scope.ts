@@ -7,7 +7,11 @@ export function selectorsIn(css: string): string[] {
   const selectors: string[] = [];
   const stack: ("group" | "skip" | "rule")[] = [];
   let buffer = "";
-  for (const char of css.replace(/\/\*[\s\S]*?\*\//g, "")) {
+  // Comments go, and strings are emptied, so braces and semicolons inside them are not counted.
+  const code = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, (match) =>
+    match.startsWith("/") ? "" : match.replace(/[{};,]/g, "_"),
+  );
+  for (const char of code) {
     if (char === "{") {
       const head = buffer.trim();
       const inside = stack.some((kind) => kind !== "group");

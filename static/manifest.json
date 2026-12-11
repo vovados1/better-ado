@@ -6,6 +6,12 @@
   "content_scripts": [
     {
       "matches": ["https://dev.azure.com/*", "https://*.visualstudio.com/*"],
+      "exclude_matches": [
+        "https://code.visualstudio.com/*",
+        "https://learn.visualstudio.com/*",
+        "https://marketplace.visualstudio.com/*",
+        "https://www.visualstudio.com/*"
+      ],
       "js": ["content.js"],
       "css": ["content.css"],
       "run_at": "document_start"

@@ -28,6 +28,10 @@ Most used: `--background-color`, `--text-primary-color`, `--text-secondary-color
 `--palette-neutral-{0,2,4,6,8,10,20,30,60,80,100}`, `--palette-primary*`, `--status-*`,
 `--component-grid-*`, `--callout-*`, `--panel-*`.
 
+Azure DevOps declares them in a `<style>` tag on `:root`, and `src/core/ado-theme.css`
+already points the main ones at our tokens. In dark theme `<body>` has the class
+`ms-vss-web-vsts-theme-dark`, and the neutral ramp is inverted (`neutral-0` is the background).
+
 To list them all: `npm pack azure-devops-ui` in a temporary directory and search its CSS.
 
 ## Class names
@@ -37,15 +41,18 @@ To list them all: `npm pack azure-devops-ui` in a temporary directory and search
 `.bolt-tabbar`, `.bolt-tab`, `.bolt-pill`, `.bolt-textfield`, `.bolt-dropdown`, `.bolt-menu`,
 `.bolt-breadcrumb`, `.bolt-panel-content`.
 
-Parts of Azure DevOps (some Boards views, the code editor) are not built on this library.
+Parts of Azure DevOps (the summary page's header, some Boards views, the code editor) use
+older `vss-*` classes or are not built on this library.
 Inspect the live DOM; never guess a selector. Avoid generated or hashed class names, numeric
 ids, `:nth-child` positions and visible text, which is localised.
 
 ## Scoping
 
 The router sets `data-bado-page="<name>"` and `data-bado-theme="light|dark"` on `<html>`.
-Every selector in `src/pages/<name>/page.css` starts with `html[data-bado-page="<name>"]`, so
-one page cannot affect another. `npm run check` enforces this.
+Every top-level selector in `src/pages/<name>/page.css` starts with
+`html[data-bado-page="<name>"]`, so one page cannot affect another. Write that selector once
+and nest the rest inside it, as `src/pages/project-summary/page.css` does. `npm run check`
+enforces this.
 
 Menus, dialogs and panels render outside the page content, near `<body>`. The attribute on
 `<html>` still covers them. A view that opens over several pages, such as the work item
@@ -68,6 +75,9 @@ own tab and inject your build from `dist/` (run `npm run build` first). They do 
 extension, so parallel tasks do not collide. Page names are looked up in `captures/urls.json`,
 for example `{"project-summary": "https://dev.azure.com/..."}`. Ask the user for the URLs, or
 copy that file from the main checkout; a new workspace does not have it.
+
+`--light` previews the light theme by dropping Azure DevOps' dark variables. It is an
+approximation: colours the page set from JavaScript stay dark.
 
 Check each state the page has: loaded, empty, hover, selected, open menu, dialog, narrow
 window, light and dark. Compare with the unstyled page to make sure nothing disappeared.

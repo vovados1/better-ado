@@ -11,6 +11,10 @@ test("finds selectors inside group rules but not keyframe steps", () => {
   assert.deepEqual(selectorsIn(css), ["a:is(.b, .c)", "d"]);
 });
 
+test("braces inside strings do not hide later rules", () => {
+  assert.deepEqual(selectorsIn('a::after { content: "{"; } b { margin: 0; }'), ["a::after", "b"]);
+});
+
 test("a page may only style itself", () => {
   const own = 'html[data-bado-page="boards"] .x { color: var(--bado-text); }';
   assert.deepEqual(problemsIn("pages/boards/page.css", own), []);
