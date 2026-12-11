@@ -84,6 +84,11 @@ html[data-bado] {
     .navigation-link .navigation-icon img {
       width: 18px;
       height: 18px;
+    }
+
+    /* Only the section's own image gives way to our icon. Subpages inherit the variable, and
+       some of theirs, such as those of other extensions, are images too. */
+    .hub-group .navigation-icon img {
       opacity: var(--bado-nav-image, 1);
     }
 

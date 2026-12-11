@@ -285,6 +285,18 @@ html[data-bado-page="boards-board"] {
       border-radius: var(--bado-radius-dialog);
     }
 
+    /* Centres the 24px icon tile in the 42px wash and leaves room under it for the title.
+       Forced colours show no wash. */
+    @media not (forced-colors: active) {
+      .card-content {
+        padding-top: 8px;
+      }
+
+      .card-content > span a.title {
+        margin-top: 16px;
+      }
+    }
+
     /* The type colours are too pale or too dark on their own tint. */
     .card-content > span [role="img"] .work-item-type-icon {
       filter: brightness(0.65);
